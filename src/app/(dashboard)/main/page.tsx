@@ -27,6 +27,7 @@ import {
     Target,
     Users,
     Zap,
+    UserCheck,
     Clock,
     Loader2,
     Bell,
@@ -46,13 +47,16 @@ import {
     Moon,
     AlertCircle,
     CheckCircle2,
-    RefreshCw
+    RefreshCw,
+    BedDouble,
+    ChevronRight as ChevronRightIcon
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { db } from "@/lib/firebase/config";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { collection, query, where, onSnapshot, Timestamp, orderBy, limit, addDoc, serverTimestamp } from "firebase/firestore";
-import { format, subDays, startOfMonth, endOfMonth, isSameDay, eachDayOfInterval, startOfDay, endOfDay, isAfter, differenceInDays, parseISO } from "date-fns";
+import { format, subDays, startOfMonth, endOfMonth, isSameDay, eachDayOfInterval, startOfDay, endOfDay, isAfter, differenceInDays, parseISO, getDay } from "date-fns";
+import { OFFICIAL_ROOM_PRICES } from "@/lib/hotelPriceData";
 import { DateRange } from "react-day-picker";
 import { DateRangePicker } from "@/components/dashboard/DateRangePicker";
 import UploadControl from "@/components/excel/UploadControl";
@@ -123,6 +127,26 @@ const STORES = [
     { id: 'lounge6', name: '더 테라스', color: '#f59e0b', icon: Coffee, bg: 'bg-amber-50' },
     { id: 'loungeb1', name: '벙커 라운지', color: '#10b981', icon: Moon, bg: 'bg-emerald-50' },
 ];
+
+// ── 오늘 요금 계산 헬퍼 ───────────────────────────────────────────────────────
+function getTodaySeason(date: Date): "OFF" | "SEMI" | "PEAK" | "SPECIAL" {
+    const m = date.getMonth() + 1;
+    const d = date.getDate();
+    const holidays = ["01-01","05-01","05-05","08-15","10-03","10-09","12-25"];
+    const mmdd = `${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    if (holidays.includes(mmdd)) return "SPECIAL";
+    if (m >= 7 && m <= 8) return "PEAK";
+    if ((m >= 5 && m <= 6) || m === 9 || m === 10) return "SEMI";
+    return "OFF";
+}
+function getTodayDayCategory(date: Date): "MON_THU" | "FRI" | "SAT" | "SUN" {
+    const dow = getDay(date); // 0=Sun,1=Mon,...,6=Sat
+    if (dow === 0) return "SUN";
+    if (dow === 6) return "SAT";
+    if (dow === 5) return "FRI";
+    return "MON_THU";
+}
+const SEASON_KO: Record<string, string> = { OFF: "비수기", SEMI: "준성수기", PEAK: "성수기", SPECIAL: "특별" };
 
 // ==========================================
 // SUB-COMPONENTS (Professional UI)
@@ -208,7 +232,8 @@ export default function MainDashboard() {
     const [loading, setLoading] = useState(true);
     const [memos, setMemos] = useState<Memo[]>([]);
     const [calendarTasks, setCalendarTasks] = useState<any[]>([]);
-    const [activeNotepadTab, setActiveNotepadTab] = useState<'work' | 'memo'>('work');
+    const [activeNotepadTab, setActiveNotepadTab] = useState<'work' | 'memo' | 'staff'>('work');
+    const [todayShifts, setTodayShifts] = useState<any[]>([]);
     const [quickNote, setQuickNote] = useState("");
     const [isSavingNote, setIsSavingNote] = useState(false);
     const [posSales, setPosSales] = useState<any[]>([]);
@@ -295,10 +320,18 @@ export default function MainDashboard() {
             setCalendarTasks(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
         });
 
+        // Today's shifts (for 근무중 tab)
+        const todayStr = format(new Date(), "yyyy-MM-dd");
+        const qShifts = query(collection(db, "schedules"), where("date", "==", todayStr));
+        const unsubShifts = onSnapshot(qShifts, (snap) => {
+            setTodayShifts(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+        });
+
         return () => {
             unsubscribes.forEach(unsub => unsub());
             unsubMemos();
             unsubTasks();
+            unsubShifts();
         };
     }, [posSales]);
 
@@ -452,13 +485,44 @@ export default function MainDashboard() {
                     trendValue={achievementRate > 100 ? "목표 달성!" : ""}
                     colorClass="bg-amber-50 text-amber-600"
                 />
-                <StatCard
-                    title="당직 지배인"
-                    value={todayStaff}
-                    subValue="09:00 AM - 18:00 PM"
-                    icon={UserCircle2}
-                    colorClass="bg-emerald-50 text-emerald-600"
-                />
+                {/* 오늘 호텔 요금 카드 */}
+                {(() => {
+                    const season = getTodaySeason(todayDate);
+                    const daycat = getTodayDayCategory(todayDate);
+                    const std = OFFICIAL_ROOM_PRICES[0].prices[season][daycat];
+                    const dlx = OFFICIAL_ROOM_PRICES[2].prices[season][daycat];
+                    return (
+                        <Card className="border-none shadow-sm bg-white hover:shadow-md transition-all overflow-hidden">
+                            <div className="p-5">
+                                <div className="flex justify-between items-start">
+                                    <div>
+                                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-wider mb-1">오늘 객실 요금</p>
+                                        <h3 className="text-2xl font-black text-slate-900 tracking-tighter">₩{std.toLocaleString()}</h3>
+                                    </div>
+                                    <div className="p-2.5 rounded-xl bg-sky-50 text-sky-600">
+                                        <BedDouble size={18} />
+                                    </div>
+                                </div>
+                                <div className="mt-3 space-y-1">
+                                    <div className="flex justify-between text-[10px]">
+                                        <span className="font-bold text-slate-400">스탠다드</span>
+                                        <span className="font-black text-slate-700">₩{std.toLocaleString()}</span>
+                                    </div>
+                                    <div className="flex justify-between text-[10px]">
+                                        <span className="font-bold text-slate-400">디럭스</span>
+                                        <span className="font-black text-slate-700">₩{dlx.toLocaleString()}</span>
+                                    </div>
+                                    <div className="flex justify-between items-center mt-1">
+                                        <span className="text-[9px] font-black px-1.5 py-0.5 bg-sky-50 text-sky-600 rounded-full">{SEASON_KO[season]}</span>
+                                        <Link href="/official-price" className="text-[9px] font-black text-indigo-500 hover:underline flex items-center gap-0.5">
+                                            전체 요금표 <ChevronRightIcon size={9} />
+                                        </Link>
+                                    </div>
+                                </div>
+                            </div>
+                        </Card>
+                    );
+                })()}
             </div>
 
             {/* Main Analysis Section */}
@@ -652,23 +716,32 @@ export default function MainDashboard() {
                 <Card className="lg:col-span-3 border-none shadow-sm bg-white overflow-hidden flex flex-col h-[500px]">
                     <CardHeader className="p-0">
                         <div className="flex h-12">
-                            <button 
+                            <button
                                 onClick={() => setActiveNotepadTab('work')}
                                 className={cn(
                                     "flex-1 flex items-center justify-center gap-2 text-[10px] font-black uppercase tracking-widest transition-all",
                                     activeNotepadTab === 'work' ? "bg-rose-500 text-white" : "bg-slate-50 text-slate-400 hover:bg-slate-100"
                                 )}
                             >
-                                <Zap size={12} /> 업무 (Work)
+                                <Zap size={12} /> 업무
                             </button>
-                            <button 
+                            <button
                                 onClick={() => setActiveNotepadTab('memo')}
                                 className={cn(
                                     "flex-1 flex items-center justify-center gap-2 text-[10px] font-black uppercase tracking-widest transition-all",
                                     activeNotepadTab === 'memo' ? "bg-indigo-600 text-white" : "bg-slate-50 text-slate-400 hover:bg-slate-100"
                                 )}
                             >
-                                <MessageSquare size={12} /> 메모 (Memo)
+                                <MessageSquare size={12} /> 메모
+                            </button>
+                            <button
+                                onClick={() => setActiveNotepadTab('staff')}
+                                className={cn(
+                                    "flex-1 flex items-center justify-center gap-2 text-[10px] font-black uppercase tracking-widest transition-all",
+                                    activeNotepadTab === 'staff' ? "bg-emerald-600 text-white" : "bg-slate-50 text-slate-400 hover:bg-slate-100"
+                                )}
+                            >
+                                <Users size={12} /> 근무중
                             </button>
                         </div>
                     </CardHeader>
@@ -698,7 +771,82 @@ export default function MainDashboard() {
                         </div>
 
                         <div className="flex-1 overflow-y-auto custom-scrollbar space-y-3 pr-1">
-                            {activeNotepadTab === 'work' ? (
+                            {activeNotepadTab === 'staff' ? (
+                                (() => {
+                                    const nowH = new Date().getHours() + new Date().getMinutes() / 60;
+                                    const toH = (t: string) => { const [h, m] = t.split(":").map(Number); return h + m / 60; };
+                                    const STAFF_SCHEDULE = [
+                                        { worker: "장석윤", store: "호텔 운영", start: "08:00", end: "16:00" },
+                                        { worker: "공유란", store: "조식당", start: "12:00", end: "21:00" },
+                                        { worker: "박인애", store: "더 테라스", start: "07:00", end: "13:00" },
+                                        { worker: "이영희", store: "벙커 라운지", start: "09:00", end: "17:00" },
+                                        { worker: "최지수", store: "호텔 운영", start: "10:00", end: "19:00" },
+                                    ];
+                                    const all = [
+                                        ...STAFF_SCHEDULE.map((s: { worker: string; store: string; start: string; end: string }) => ({
+                                            worker: s.worker, store: s.store, startTime: s.start, endTime: s.end, isDummy: true
+                                        })),
+                                        ...todayShifts.map((s: any) => ({ worker: s.worker, store: s.store, startTime: s.startTime, endTime: s.endTime, isDummy: false }))
+                                    ] as { worker: string; store: string; startTime: string; endTime: string; isDummy: boolean }[];
+                                    const onNow = all.filter(s => toH(s.startTime) <= nowH && nowH < toH(s.endTime));
+                                    const upcoming = all.filter(s => toH(s.startTime) > nowH);
+                                    const done = all.filter(s => toH(s.endTime) <= nowH);
+                                    return (
+                                        <div className="space-y-3">
+                                            {onNow.length > 0 && (
+                                                <div>
+                                                    <p className="text-[9px] font-black text-emerald-600 uppercase tracking-widest mb-1.5 flex items-center gap-1">
+                                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse inline-block" /> 현재 근무중
+                                                    </p>
+                                                    {onNow.map((s, i) => (
+                                                        <div key={i} className="flex items-center justify-between p-2.5 rounded-xl bg-emerald-50 border border-emerald-100 mb-1.5">
+                                                            <div>
+                                                                <p className="text-[11px] font-black text-slate-800">{s.worker}</p>
+                                                                <p className="text-[9px] font-bold text-slate-400">{s.store}</p>
+                                                            </div>
+                                                            <div className="text-right">
+                                                                <p className="text-[10px] font-black text-emerald-700 tabular-nums">{s.startTime} ~ {s.endTime}</p>
+                                                                {s.isDummy && <span className="text-[8px] text-slate-300">더미</span>}
+                                                            </div>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                            {upcoming.length > 0 && (
+                                                <div>
+                                                    <p className="text-[9px] font-black text-amber-500 uppercase tracking-widest mb-1.5">예정</p>
+                                                    {upcoming.map((s, i) => (
+                                                        <div key={i} className="flex items-center justify-between p-2.5 rounded-xl bg-amber-50/50 border border-amber-100 mb-1.5">
+                                                            <div>
+                                                                <p className="text-[11px] font-black text-slate-700">{s.worker}</p>
+                                                                <p className="text-[9px] font-bold text-slate-400">{s.store}</p>
+                                                            </div>
+                                                            <p className="text-[10px] font-black text-amber-600 tabular-nums">{s.startTime} ~</p>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                            {done.length > 0 && (
+                                                <div>
+                                                    <p className="text-[9px] font-black text-slate-300 uppercase tracking-widest mb-1.5">퇴근</p>
+                                                    {done.map((s, i) => (
+                                                        <div key={i} className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 mb-1.5 opacity-50">
+                                                            <p className="text-[11px] font-bold text-slate-500">{s.worker}</p>
+                                                            <p className="text-[9px] text-slate-400 tabular-nums line-through">{s.startTime} ~ {s.endTime}</p>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                            {all.length === 0 && (
+                                                <div className="flex flex-col items-center justify-center py-10 opacity-20">
+                                                    <UserCheck size={24} className="mb-2 text-emerald-500" />
+                                                    <p className="text-[9px] font-black uppercase tracking-widest text-center">No Shifts Today</p>
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })()
+                            ) : activeNotepadTab === 'work' ? (
                                 calendarTasks.length > 0 ? (
                                     calendarTasks.map((task) => (
                                         <div key={task.id} className="p-3 rounded-xl bg-orange-50/30 border border-orange-100 hover:bg-white hover:border-orange-200 transition-all">

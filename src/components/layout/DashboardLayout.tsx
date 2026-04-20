@@ -6,7 +6,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useAuth } from '@/lib/auth/AuthContext';
 import { useNotifications } from '@/lib/hooks/useNotifications';
 import { db } from '@/lib/firebase/config';
-import { collection, query, where, onSnapshot } from 'firebase/firestore';
+import { collection, query, where, onSnapshot, orderBy, limit, getDocs } from 'firebase/firestore';
 import {
     LayoutDashboard,
     Calendar,
@@ -30,7 +30,16 @@ import {
     TrendingUp,
     Briefcase,
     Star,
-    Zap
+    Zap,
+    ClipboardList,
+    DollarSign,
+    CalendarCheck,
+    StickyNote,
+    CloudSun,
+    Cloud,
+    CloudRain,
+    Sun,
+    Snowflake
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import MessengerPopover from "../dashboard/MessengerPopover";
@@ -104,6 +113,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     const [showMessenger, setShowMessenger] = useState(false);
     const [time, setTime] = useState<Date | null>(null);
     const [taskCount, setTaskCount] = useState(0);
+    const [headerWeather, setHeaderWeather] = useState<{ temp: number; code: number } | null>(null);
+    const [activityLogs, setActivityLogs] = useState<{ id: string; type: string; label: string; sub: string; ts: any }[]>([]);
 
     // Auto-expand the group that contains the active path
     const getDefaultOpen = () => {
@@ -124,6 +135,94 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         const timer = setInterval(() => setTime(new Date()), 1000);
         return () => clearInterval(timer);
     }, []);
+
+    // 날씨 (전주) - Open-Meteo, 10분마다 갱신
+    useEffect(() => {
+        const fetchWeather = () => {
+            fetch("https://api.open-meteo.com/v1/forecast?latitude=35.8242&longitude=127.1480&current=temperature_2m,weathercode")
+                .then(r => r.json())
+                .then(d => setHeaderWeather({ temp: Math.round(d.current.temperature_2m), code: d.current.weathercode }))
+                .catch(() => {});
+        };
+        fetchWeather();
+        const t = setInterval(fetchWeather, 10 * 60 * 1000);
+        return () => clearInterval(t);
+    }, []);
+
+    // 업무기록표 — stores(최근 매출입력) + memos + calendar_tasks
+    useEffect(() => {
+        if (!user) return;
+        const STORE_KO: Record<string, string> = { hotel: "호텔", gukbap: "조식당", lounge6: "더 테라스", loungeb1: "벙커 라운지" };
+        const logs: { id: string; type: string; label: string; sub: string; ts: any }[] = [];
+
+        const q1 = query(collection(db, "stores"), orderBy("date", "desc"), limit(5));
+        const q2 = query(collection(db, "memos"), orderBy("createdAt", "desc"), limit(4));
+        const q3 = query(collection(db, "calendar_tasks"), orderBy("createdAt", "desc"), limit(4));
+
+        const unsub1 = onSnapshot(q1, snap => {
+            const storeLogs = snap.docs.map(d => {
+                const data = d.data();
+                const storeName = STORE_KO[data.storeId] || data.storeId;
+                const dateStr = data.date?.toDate ? format(data.date.toDate(), "MM/dd") : "";
+                return {
+                    id: `s_${d.id}`,
+                    type: "sales",
+                    label: `매출 입력 — ${storeName}`,
+                    sub: `${dateStr} ₩${(data.sales || 0).toLocaleString()}`,
+                    ts: data.date,
+                };
+            });
+            setActivityLogs(prev => {
+                const others = prev.filter(l => !l.id.startsWith("s_"));
+                return [...storeLogs, ...others].sort((a, b) => {
+                    const ta = a.ts?.toDate?.()?.getTime() || 0;
+                    const tb = b.ts?.toDate?.()?.getTime() || 0;
+                    return tb - ta;
+                }).slice(0, 20);
+            });
+        });
+        const unsub2 = onSnapshot(q2, snap => {
+            const memoLogs = snap.docs.map(d => {
+                const data = d.data();
+                return {
+                    id: `m_${d.id}`,
+                    type: "memo",
+                    label: `메모 작성`,
+                    sub: (data.content || "").slice(0, 30),
+                    ts: data.createdAt,
+                };
+            });
+            setActivityLogs(prev => {
+                const others = prev.filter(l => !l.id.startsWith("m_"));
+                return [...others, ...memoLogs].sort((a, b) => {
+                    const ta = a.ts?.toDate?.()?.getTime() || 0;
+                    const tb = b.ts?.toDate?.()?.getTime() || 0;
+                    return tb - ta;
+                }).slice(0, 20);
+            });
+        });
+        const unsub3 = onSnapshot(q3, snap => {
+            const taskLogs = snap.docs.map(d => {
+                const data = d.data();
+                return {
+                    id: `t_${d.id}`,
+                    type: "task",
+                    label: `일정 등록`,
+                    sub: (data.title || "").slice(0, 30),
+                    ts: data.createdAt,
+                };
+            });
+            setActivityLogs(prev => {
+                const others = prev.filter(l => !l.id.startsWith("t_"));
+                return [...others, ...taskLogs].sort((a, b) => {
+                    const ta = a.ts?.toDate?.()?.getTime() || 0;
+                    const tb = b.ts?.toDate?.()?.getTime() || 0;
+                    return tb - ta;
+                }).slice(0, 20);
+            });
+        });
+        return () => { unsub1(); unsub2(); unsub3(); };
+    }, [user]);
 
     // Real-time listener for tasks count
     useEffect(() => {
@@ -274,8 +373,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
             <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
                 {/* Header */}
-                <header className="h-20 print:hidden bg-white/80 backdrop-blur-md border-b border-slate-100 flex items-center justify-between px-6 z-20">
-                    <div className="flex items-center gap-4">
+                <header className="h-16 print:hidden bg-white/80 backdrop-blur-md border-b border-slate-100 flex items-center justify-between px-6 z-20 gap-4">
+                    {/* LEFT — 뒤로가기 + 날짜/시간 */}
+                    <div className="flex items-center gap-3 shrink-0">
                         <Button
                             variant="ghost"
                             size="icon"
@@ -284,8 +384,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                         >
                             <Menu className="w-5 h-5" />
                         </Button>
-                        
-                        {/* Universal Back Button for Sub-pages */}
                         {pathname !== '/main/' && (
                             <Button
                                 variant="ghost"
@@ -297,7 +395,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                                 <span>뒤로가기</span>
                             </Button>
                         )}
-                        <div className="flex items-center gap-3">
+                        <div className="hidden md:flex items-center gap-2">
                             <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-50 rounded-xl border border-slate-100">
                                 <Calendar className="w-3.5 h-3.5 text-indigo-500" />
                                 <span className="text-xs font-bold text-slate-600">{time ? format(time, "yyyy.MM.dd (EEEE)", { locale: ko }) : "---"}</span>
@@ -309,88 +407,84 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2 sm:gap-4">
-                        {/* Status Badges (Always Visible) */}
-                        <div className="hidden md:flex items-center gap-3 mr-2">
-                            <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-50 rounded-xl border border-slate-100">
-                                <Calendar className="w-3.5 h-3.5 text-indigo-500" />
-                                <span className="text-xs font-bold text-slate-600">{time ? format(time, "yyyy.MM.dd (EEEE)", { locale: ko }) : "---"}</span>
+                    {/* CENTER — 날씨 */}
+                    <div className="flex-1 flex items-center justify-center">
+                        {headerWeather ? (
+                            <div className="flex items-center gap-2 px-4 py-1.5 bg-sky-50 rounded-2xl border border-sky-100">
+                                <span className="text-base leading-none">
+                                    {headerWeather.code === 0 ? "☀️" : headerWeather.code <= 2 ? "🌤️" : headerWeather.code <= 48 ? "☁️" : headerWeather.code <= 67 ? "🌧️" : headerWeather.code <= 77 ? "❄️" : "🌩️"}
+                                </span>
+                                <span className="text-sm font-black text-sky-700">{headerWeather.temp}°C</span>
+                                <span className="text-[10px] font-bold text-sky-400 hidden sm:inline">전주</span>
                             </div>
-                            <div className="flex items-center gap-2 px-3 py-1.5 bg-indigo-50 rounded-xl border border-indigo-100">
-                                <Clock className="w-3.5 h-3.5 text-indigo-600" />
-                                <span className="text-xs font-black text-indigo-700 tabular-nums">{time ? time.toLocaleTimeString('ko-KR', { hour12: false }) : "--:--:--"}</span>
-                            </div>
-                        </div>
+                        ) : (
+                            <div className="w-20 h-7 bg-sky-50 rounded-2xl animate-pulse" />
+                        )}
+                    </div>
 
-                        <div className="flex items-center gap-1 sm:gap-3">
-                             {/* Admin Tasks (Bell) */}
-                             <div className="relative">
-                                 <Popover>
-                                     <PopoverTrigger 
-                                         className={cn(
-                                             "relative transition-all duration-300 rounded-xl w-10 h-10 flex items-center justify-center",
-                                             taskCount > 0 
-                                                 ? "text-amber-500 bg-amber-50 hover:bg-amber-100 shadow-sm" 
-                                                 : "text-slate-400 hover:text-indigo-600 hover:bg-indigo-50"
-                                         )}
-                                     >
-                                         <Bell className={cn("w-5 h-5", taskCount > 0 && "animate-pulse")} />
-                                         {taskCount > 0 && (
-                                             <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white shadow-sm animate-bounce" />
-                                         )}
-                                     </PopoverTrigger>
-                                     <PopoverContent className="w-80 p-0 rounded-2xl shadow-2xl border-slate-100 overflow-hidden bg-white z-[9999]" align="end">
-                                         <div className="bg-slate-50/50 p-4 border-b border-slate-100">
-                                             <h3 className="text-[11px] font-black uppercase tracking-widest text-slate-400">알림 센터</h3>
-                                         </div>
-                                         <div className="p-8 text-center">
-                                             <div className="size-12 bg-slate-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                                                 <Bell size={20} className="text-slate-300" />
-                                             </div>
-                                             <span className="text-[9px] font-bold text-slate-400/60 leading-none">Last Sync: {format(new Date(), "MM.dd HH:mm")}</span>
-                                             <p className="text-sm font-bold text-slate-900">새로운 알림이 없습니다</p>
-                                             <p className="text-xs text-slate-400 mt-1">최근 24시간 동안 발생한 이벤트가 없습니다.</p>
-                                         </div>
-                                         <div className="bg-slate-50/50 p-3 border-t border-slate-100 text-center">
-                                             <button 
-                                                 onClick={() => router.push('/memo?tab=tasks')}
-                                                 className="text-[10px] font-black text-indigo-600 hover:text-indigo-700 uppercase tracking-widest"
-                                             >
-                                                 모든 업무 확인하기
-                                             </button>
-                                         </div>
-                                     </PopoverContent>
-                                 </Popover>
-                             </div>
+                    {/* RIGHT — 종(업무기록표) + 프로필 */}
+                    <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+                        {/* 업무기록표 Bell */}
+                        <Popover>
+                            <PopoverTrigger className={cn(
+                                "relative transition-all duration-300 rounded-xl w-10 h-10 flex items-center justify-center",
+                                activityLogs.length > 0
+                                    ? "text-amber-500 bg-amber-50 hover:bg-amber-100 shadow-sm"
+                                    : "text-slate-400 hover:text-indigo-600 hover:bg-indigo-50"
+                            )}>
+                                <Bell className="w-5 h-5" />
+                                {activityLogs.length > 0 && (
+                                    <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white shadow-sm" />
+                                )}
+                            </PopoverTrigger>
+                            <PopoverContent className="w-96 p-0 rounded-2xl shadow-2xl border-slate-100 overflow-hidden bg-white z-[9999]" align="end">
+                                <div className="flex items-center gap-2 px-5 py-4 border-b border-slate-100 bg-slate-50/50">
+                                    <ClipboardList size={14} className="text-indigo-600" />
+                                    <h3 className="text-[11px] font-black uppercase tracking-widest text-slate-700">업무 기록표</h3>
+                                    <span className="ml-auto text-[9px] font-bold text-slate-400">최근 활동</span>
+                                </div>
+                                <div className="max-h-96 overflow-y-auto divide-y divide-slate-50">
+                                    {activityLogs.length === 0 ? (
+                                        <div className="p-8 text-center">
+                                            <ClipboardList size={28} className="text-slate-200 mx-auto mb-3" />
+                                            <p className="text-sm font-bold text-slate-400">기록된 활동이 없습니다</p>
+                                            <p className="text-xs text-slate-300 mt-1">매출 입력·메모 작성·일정 등록 시 여기에 표시됩니다</p>
+                                        </div>
+                                    ) : activityLogs.map(log => {
+                                        const iconMap: Record<string, React.ReactNode> = {
+                                            sales: <DollarSign size={12} className="text-emerald-600" />,
+                                            memo: <StickyNote size={12} className="text-indigo-500" />,
+                                            task: <CalendarCheck size={12} className="text-amber-500" />,
+                                        };
+                                        const bgMap: Record<string, string> = {
+                                            sales: "bg-emerald-50",
+                                            memo: "bg-indigo-50",
+                                            task: "bg-amber-50",
+                                        };
+                                        const tsDate = log.ts?.toDate?.();
+                                        const timeStr = tsDate ? format(tsDate, "MM/dd HH:mm") : "";
+                                        return (
+                                            <div key={log.id} className="flex items-start gap-3 px-5 py-3 hover:bg-slate-50 transition-colors">
+                                                <div className={cn("w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5", bgMap[log.type] || "bg-slate-50")}>
+                                                    {iconMap[log.type] || <Bell size={12} className="text-slate-400" />}
+                                                </div>
+                                                <div className="flex-1 min-w-0">
+                                                    <p className="text-[11px] font-black text-slate-800">{log.label}</p>
+                                                    <p className="text-[10px] text-slate-500 font-medium truncate mt-0.5">{log.sub}</p>
+                                                </div>
+                                                <span className="text-[9px] font-bold text-slate-300 shrink-0 mt-0.5 tabular-nums">{timeStr}</span>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                                <div className="bg-slate-50/50 p-3 border-t border-slate-100 text-center">
+                                    <p className="text-[9px] font-bold text-slate-300">매출 입력 · 메모 · 일정 · 근무 기록이 자동 수집됩니다</p>
+                                </div>
+                            </PopoverContent>
+                        </Popover>
 
-                            {/* Messenger (MessageSquare) - Toggle Popover */}
-                            <div className="relative">
-                                <Button 
-                                    variant="ghost" 
-                                    size="icon" 
-                                    onClick={() => {
-                                        setShowMessenger(!showMessenger);
-                                    }}
-                                    className={cn(
-                                        "relative text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl",
-                                        showMessenger && "text-indigo-600 bg-indigo-50"
-                                    )}
-                                >
-                                    <MessageSquare className="w-5 h-5" />
-                                    {unreadCount > 0 && (
-                                        <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-rose-500 text-white text-[10px] font-black rounded-full border-2 border-white flex items-center justify-center shadow-sm">
-                                            {unreadCount > 9 ? '9+' : unreadCount}
-                                        </span>
-                                    )}
-                                </Button>
-                                {showMessenger && <MessengerPopover onClose={() => setShowMessenger(false)} />}
-                            </div>
-
-                            <div className="w-px h-6 bg-slate-200 mx-1 hidden sm:block" />
-
-                            {/* New Profile Popover */}
-                            <ProfilePopover />
-                        </div>
+                        <div className="w-px h-6 bg-slate-200 mx-1 hidden sm:block" />
+                        <ProfilePopover />
                     </div>
                 </header>
 

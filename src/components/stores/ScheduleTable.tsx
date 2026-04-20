@@ -227,6 +227,9 @@ export default function ScheduleTable({ storeId }: { storeId: string }) {
             const dummy = buildDummyShifts(weekStart);
             const dummyFiltered = dummy.filter(ds => !real.some(r => r.worker === ds.worker && r.date === ds.date && r.startTime === ds.startTime));
             setShifts([...real, ...dummyFiltered]);
+        } catch {
+            // Firestore composite index 미생성 시 더미 데이터만 표시
+            setShifts(buildDummyShifts(weekStart));
         } finally {
             setLoading(false);
         }
