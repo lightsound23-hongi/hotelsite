@@ -1,0 +1,9 @@
+{
+  "error": "Body validation failed.",
+  "issues": {
+    "userLocation": [
+      "Required",
+      "Required"
+    ]
+  }
+}

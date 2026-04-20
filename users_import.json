@@ -1,0 +1,37 @@
+[
+  {
+    "localId": "uid_admin1",
+    "email": "admin1@internal.com",
+    "passwordHash": "YWRtaW4x",
+    "salt": "",
+    "displayName": "마스터"
+  },
+  {
+    "localId": "uid_admin2",
+    "email": "admin2@internal.com",
+    "passwordHash": "YWRtaW4y",
+    "salt": "",
+    "displayName": "호텔 매니저"
+  },
+  {
+    "localId": "uid_admin3",
+    "email": "admin3@internal.com",
+    "passwordHash": "YWRtaW4z",
+    "salt": "",
+    "displayName": "식당 매니저"
+  },
+  {
+    "localId": "uid_admin4",
+    "email": "admin4@internal.com",
+    "passwordHash": "YWRtaW40",
+    "salt": "",
+    "displayName": "라운지 매니저"
+  },
+  {
+    "localId": "uid_admin5",
+    "email": "admin5@internal.com",
+    "passwordHash": "YWRtaW41",
+    "salt": "",
+    "displayName": "VIP 매니저"
+  }
+]

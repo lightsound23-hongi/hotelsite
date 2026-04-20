@@ -1,0 +1,2266 @@
+{
+  "items": [
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "1000101008",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F1000101008%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/1000101008?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2022/03/28/19/640/62420d8126ac00.98893334.jpg",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "title": "전주 금암동 YAJA 전주터미널점",
+        "locationDetails": [
+          "전주터미널1분/전주역10분/한옥마을10분"
+        ],
+        "review": {
+          "score": "4.7",
+          "count": "3,042"
+        },
+        "benefitBadges": [
+          {
+            "text": "선착순쿠폰",
+            "type": "BENEFIT_PRIMARY"
+          },
+          {
+            "text": "숙소채팅가능",
+            "type": "BENEFIT_ACCENT"
+          }
+        ],
+        "prices": [
+          {
+            "discountRate": "20%",
+            "originPrice": "20,000",
+            "discountPrice": "16,000",
+            "discountPriceUnit": "원~",
+            "infoText": "대실 4시간",
+            "priceBadge": "최대할인가"
+          },
+          {
+            "discountRate": "16%",
+            "originPrice": "55,000",
+            "discountPrice": "46,000",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 17:00~",
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "descriptions": [
+          "✨조식 제공,전객실 넷플릭스+노하드 PC✨"
+        ],
+        "adText": "광고",
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "1000101008",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "review": {
+          "score": "4.7",
+          "count": 3042
+        },
+        "benefitBadges": [
+          "선착순쿠폰",
+          "숙소채팅가능"
+        ],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 20000,
+            "discountPrice": 16000,
+            "discountRate": 20,
+            "priceBadge": "최대할인가"
+          },
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 55000,
+            "discountPrice": 46000,
+            "discountRate": 16,
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959829",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000860586"
+          }
+        ],
+        "stayCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000887492"
+          },
+          {
+            "applicationType": "ADDITIONAL_ONE",
+            "couponId": "5000000000909664"
+          }
+        ],
+        "miscCoupons": [],
+        "placeNo": 1000101008,
+        "adSlot": "",
+        "adSlotId": "AD_SLOT_ID_SRP",
+        "adSeq": "1026633",
+        "adTags": {
+          "adBmType": "AD_BM_TYPE_CPM",
+          "adBoostDaily": 0.61,
+          "adBoostRealtime": 0,
+          "adInventoryId": "AD_INVENTORY_ID_SRP_BLEND"
+        },
+        "positionInSlot": 1,
+        "hasRentInventory": true,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "전주터미널1분/전주역10분/한옥마을10분"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "100265",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F100265%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/100265?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2021/01/27/19/640/60113d4025c1f7.75059539.jpg",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "title": "전주 중화산동 스타 호텔(star hotel)",
+        "locationDetails": [
+          "한옥마을 8분, 막걸리거리 6분"
+        ],
+        "review": {
+          "score": "4.8",
+          "count": "699"
+        },
+        "benefitBadges": [
+          {
+            "text": "핫딜",
+            "type": "BENEFIT_PRIMARY"
+          },
+          {
+            "text": "선착순쿠폰",
+            "type": "BENEFIT_PRIMARY"
+          },
+          {
+            "text": "숙소채팅가능",
+            "type": "BENEFIT_ACCENT"
+          }
+        ],
+        "prices": [
+          {
+            "discountRate": "10%",
+            "originPrice": "20,000",
+            "discountPrice": "18,000",
+            "discountPriceUnit": "원~",
+            "infoText": "대실 4시간",
+            "priceBadge": "최대할인가"
+          },
+          {
+            "discountRate": "14%",
+            "originPrice": "50,000",
+            "discountPrice": "43,000",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 16:00~",
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "descriptions": [],
+        "adText": "광고",
+        "features": [
+          "최대 6시간 대실 객실 보유"
+        ],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "100265",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "review": {
+          "score": "4.8",
+          "count": 699
+        },
+        "benefitBadges": [
+          "핫딜",
+          "선착순쿠폰",
+          "숙소채팅가능"
+        ],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 20000,
+            "discountPrice": 18000,
+            "discountRate": 10,
+            "priceBadge": "최대할인가"
+          },
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 50000,
+            "discountPrice": 43000,
+            "discountRate": 14,
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959829",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000902907"
+          }
+        ],
+        "stayCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000909650"
+          }
+        ],
+        "miscCoupons": [],
+        "placeNo": 100265,
+        "adSlot": "",
+        "adSlotId": "AD_SLOT_ID_SRP",
+        "adSeq": "1024771",
+        "adTags": {
+          "adBmType": "AD_BM_TYPE_CPM",
+          "adBoostDaily": 0.61,
+          "adBoostRealtime": 0,
+          "adInventoryId": "AD_INVENTORY_ID_SRP_BLEND"
+        },
+        "positionInSlot": 2,
+        "hasRentInventory": true,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "한옥마을 8분, 막걸리거리 6분"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "10042055",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F10042055%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/10042055?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2022/03/18/17/640/6234ba982ae261.11312436.jpg",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "title": "전주 중화산동 브라운도트 전주중화산점",
+        "locationDetails": [
+          "♥️전주한옥마을10분전주버스터미널7분♥️"
+        ],
+        "review": {
+          "score": "4.8",
+          "count": "1,211"
+        },
+        "benefitBadges": [
+          {
+            "text": "선착순쿠폰",
+            "type": "BENEFIT_PRIMARY"
+          },
+          {
+            "text": "숙소채팅가능",
+            "type": "BENEFIT_ACCENT"
+          }
+        ],
+        "prices": [
+          {
+            "infoText": "대실",
+            "originPriceNote": "판매가 20,000",
+            "closedInformation": "예약마감"
+          },
+          {
+            "discountRate": "10%",
+            "originPrice": "50,000",
+            "discountPrice": "45,000",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 16:00~",
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "descriptions": [
+          "♥️조식 카페테리아 무료 이용 제공 이벤트♥️"
+        ],
+        "adText": "광고",
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "10042055",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "review": {
+          "score": "4.8",
+          "count": 1211
+        },
+        "benefitBadges": [
+          "선착순쿠폰",
+          "숙소채팅가능"
+        ],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPriceNote": "판매가 20,000",
+            "closedInformation": "예약마감"
+          },
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 50000,
+            "discountPrice": 45000,
+            "discountRate": 10,
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959829",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [],
+        "stayCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000887074"
+          }
+        ],
+        "miscCoupons": [],
+        "placeNo": 10042055,
+        "adSlot": "",
+        "adSlotId": "AD_SLOT_ID_SRP",
+        "adSeq": "1025782",
+        "adTags": {
+          "adBmType": "AD_BM_TYPE_CPM",
+          "adBoostDaily": 0.61,
+          "adBoostRealtime": 0,
+          "adInventoryId": "AD_INVENTORY_ID_SRP_BLEND"
+        },
+        "positionInSlot": 3,
+        "hasRentInventory": false,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "♥️전주한옥마을10분전주버스터미널7분♥️"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "10055359",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F10055359%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/10055359?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2023/12/08/11/640/6572fea90b98b5.68029123.jpg",
+        "thumbnailBadges": [],
+        "category": "호텔",
+        "title": "글로스터호텔 전주",
+        "locationDetails": [
+          "전주 한옥마을 도보 10분"
+        ],
+        "review": {
+          "score": "4.7",
+          "count": "488"
+        },
+        "benefitBadges": [
+          {
+            "text": "선착순쿠폰",
+            "type": "BENEFIT_PRIMARY"
+          }
+        ],
+        "prices": [
+          {
+            "discountPrice": "81,500",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 15:00~"
+          }
+        ],
+        "descriptions": [],
+        "features": [
+          "DayUse 객실"
+        ],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "10055359",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "호텔",
+        "review": {
+          "score": "4.7",
+          "count": 488
+        },
+        "benefitBadges": [
+          "선착순쿠폰"
+        ],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "discountPrice": 81500
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959829",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [],
+        "stayCoupons": [],
+        "miscCoupons": [],
+        "placeNo": 10055359,
+        "positionInSlot": 4,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "전주 한옥마을 도보 10분"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "3010138",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F3010138%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/3010138?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2024/01/29/16/640/65b7d861b66a87.47608230.jpg",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "title": "전주 중앙동 라온 호텔",
+        "locationDetails": [
+          "전주한옥마을 도보 약 5분"
+        ],
+        "review": {
+          "score": "4.3",
+          "count": "125"
+        },
+        "benefitBadges": [
+          {
+            "text": "선착순쿠폰",
+            "type": "BENEFIT_PRIMARY"
+          },
+          {
+            "text": "숙소채팅가능",
+            "type": "BENEFIT_ACCENT"
+          }
+        ],
+        "prices": [
+          {
+            "discountRate": "12%",
+            "originPrice": "25,000",
+            "discountPrice": "22,000",
+            "discountPriceUnit": "원~",
+            "infoText": "대실 3시간",
+            "priceBadge": "최대할인가"
+          },
+          {
+            "discountRate": "20%",
+            "originPrice": "50,000",
+            "discountPrice": "40,000",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 16:00~",
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "descriptions": [
+          "전주 한옥마을 / 객리단길 / 남부시장 / 전라감영   도보이동"
+        ],
+        "adText": "광고",
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "3010138",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "review": {
+          "score": "4.3",
+          "count": 125
+        },
+        "benefitBadges": [
+          "선착순쿠폰",
+          "숙소채팅가능"
+        ],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 25000,
+            "discountPrice": 22000,
+            "discountRate": 12,
+            "priceBadge": "최대할인가"
+          },
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 50000,
+            "discountPrice": 40000,
+            "discountRate": 20,
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959829",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000898732"
+          }
+        ],
+        "stayCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000898593"
+          }
+        ],
+        "miscCoupons": [],
+        "placeNo": 3010138,
+        "adSlot": "",
+        "adSlotId": "AD_SLOT_ID_SRP",
+        "adSeq": "1024298",
+        "adTags": {
+          "adBmType": "AD_BM_TYPE_CPM",
+          "adBoostDaily": 0.5,
+          "adBoostRealtime": 0,
+          "adInventoryId": "AD_INVENTORY_ID_SRP_BLEND"
+        },
+        "positionInSlot": 5,
+        "hasRentInventory": true,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "전주한옥마을 도보 약 5분"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "10059379",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F10059379%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/10059379?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2024/07/30/16/640/66a9197a8ba539.35789181.jpg",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "title": "전주 한옥마을 호텔 다빈(HOTEL DAVIN)",
+        "locationDetails": [
+          "한옥마을 도보 5분"
+        ],
+        "review": {
+          "score": "4.7",
+          "count": "247"
+        },
+        "benefitBadges": [
+          {
+            "text": "선착순쿠폰",
+            "type": "BENEFIT_PRIMARY"
+          },
+          {
+            "text": "숙소채팅가능",
+            "type": "BENEFIT_ACCENT"
+          }
+        ],
+        "prices": [
+          {
+            "infoText": "대실",
+            "originPriceNote": "판매가 25,000",
+            "closedInformation": "예약마감"
+          },
+          {
+            "discountRate": "15%",
+            "originPrice": "80,000",
+            "discountPrice": "67,600",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 13:00~",
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "descriptions": [
+          "8월 1일 부터 조식운영"
+        ],
+        "adText": "광고",
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "10059379",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "review": {
+          "score": "4.7",
+          "count": 247
+        },
+        "benefitBadges": [
+          "선착순쿠폰",
+          "숙소채팅가능"
+        ],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPriceNote": "판매가 25,000",
+            "closedInformation": "예약마감"
+          },
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 80000,
+            "discountPrice": 67600,
+            "discountRate": 15,
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959829",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [],
+        "stayCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000887041"
+          },
+          {
+            "applicationType": "ADDITIONAL_ONE",
+            "couponId": "5000000000910061"
+          }
+        ],
+        "miscCoupons": [],
+        "placeNo": 10059379,
+        "adSlot": "",
+        "adSlotId": "AD_SLOT_ID_SRP",
+        "adSeq": "1025298",
+        "adTags": {
+          "adBmType": "AD_BM_TYPE_CPM",
+          "adBoostDaily": 0.6,
+          "adBoostRealtime": 0,
+          "adInventoryId": "AD_INVENTORY_ID_SRP_BLEND"
+        },
+        "positionInSlot": 6,
+        "hasRentInventory": false,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "한옥마을 도보 5분"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "3008371",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F3008371%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/3008371?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2021/07/01/18/640/60de0d3ab23907.58230055.jpg",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "title": "전주 다가동 MH HOTEL 객리단길1호점",
+        "locationDetails": [
+          "객리단길 내 / 한옥마을 도보 5분"
+        ],
+        "review": {
+          "score": "4.7",
+          "count": "1,196"
+        },
+        "benefitBadges": [
+          {
+            "text": "숙소채팅가능",
+            "type": "BENEFIT_ACCENT"
+          }
+        ],
+        "prices": [
+          {
+            "discountPrice": "23,800",
+            "discountPriceUnit": "원~",
+            "infoText": "대실 5시간"
+          },
+          {
+            "discountPrice": "66,800",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 16:00~"
+          }
+        ],
+        "descriptions": [
+          "ALL 리모델링 완료! 객리단길내 위치"
+        ],
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "3008371",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "review": {
+          "score": "4.7",
+          "count": 1196
+        },
+        "benefitBadges": [
+          "숙소채팅가능"
+        ],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "discountPrice": 23800
+          },
+          {
+            "longTermDiffDays": 1,
+            "discountPrice": 66800
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959829",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [],
+        "stayCoupons": [],
+        "miscCoupons": [],
+        "placeNo": 3008371,
+        "positionInSlot": 7,
+        "hasRentInventory": true,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "객리단길 내 / 한옥마을 도보 5분"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "10045003",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F10045003%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/10045003?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2022/07/29/17/640/62e42019292262.22075377.jpg",
+        "thumbnailBadges": [],
+        "category": "2성급 호텔",
+        "title": "전주 한빛호텔",
+        "locationDetails": [
+          "전주한옥마을 도보 1분 거리"
+        ],
+        "review": {
+          "score": "4.9",
+          "count": "1,014"
+        },
+        "benefitBadges": [
+          {
+            "text": "선착순쿠폰",
+            "type": "BENEFIT_PRIMARY"
+          }
+        ],
+        "prices": [
+          {
+            "discountRate": "63%",
+            "originPrice": "260,000",
+            "discountPrice": "96,000",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 15:00~",
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "descriptions": [
+          "#신규오픈 #한옥마을 #투숙객 조식 무료제공"
+        ],
+        "adText": "광고",
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "10045003",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "2성급 호텔",
+        "review": {
+          "score": "4.9",
+          "count": 1014
+        },
+        "benefitBadges": [
+          "선착순쿠폰"
+        ],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 260000,
+            "discountPrice": 96000,
+            "discountRate": 63,
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959829",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [],
+        "stayCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000910106"
+          }
+        ],
+        "miscCoupons": [],
+        "placeNo": 10045003,
+        "adSlot": "",
+        "adSlotId": "AD_SLOT_ID_SRP",
+        "adSeq": "1022972",
+        "adTags": {
+          "adBmType": "AD_BM_TYPE_CPM",
+          "adBoostDaily": 0.37,
+          "adBoostRealtime": 0,
+          "adInventoryId": "AD_INVENTORY_ID_SRP_BLEND"
+        },
+        "positionInSlot": 8,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "전주한옥마을 도보 1분 거리"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "10061073",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F10061073%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/10061073?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2025/01/13/11/640/6784ff5337dd47.87392763.jpg",
+        "thumbnailBadges": [],
+        "category": "펜션",
+        "title": "전주 한옥마을 비하녹",
+        "locationDetails": [
+          "한옥마을 도보 5분"
+        ],
+        "review": {
+          "score": "5.0",
+          "count": "129"
+        },
+        "benefitBadges": [],
+        "prices": [
+          {
+            "discountRate": "55%",
+            "originPrice": "220,000",
+            "discountPrice": "98,000",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 16:00~"
+          }
+        ],
+        "descriptions": [
+          "일반 룸ㅣ자쿠지 룸ㅣ대형 룸"
+        ],
+        "adText": "광고",
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "10061073",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "펜션",
+        "review": {
+          "score": "5.0",
+          "count": 129
+        },
+        "benefitBadges": [],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 220000,
+            "discountPrice": 98000,
+            "discountRate": 55
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959829",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [],
+        "stayCoupons": [],
+        "miscCoupons": [],
+        "placeNo": 10061073,
+        "adSlot": "",
+        "adSlotId": "AD_SLOT_ID_SRP",
+        "adSeq": "1015093",
+        "adTags": {
+          "adBmType": "AD_BM_TYPE_CPM",
+          "adBoostDaily": 0.35,
+          "adBoostRealtime": 0,
+          "adInventoryId": "AD_INVENTORY_ID_SRP_BLEND"
+        },
+        "positionInSlot": 9,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "한옥마을 도보 5분"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "1019936",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F1019936%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/1019936?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2025/01/17/09/640/678a20c616fb72.29395793.jpg",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "title": "전주 중앙동 한옥호텔 궁",
+        "locationDetails": [
+          "한옥마을 5분 거리 눌러서 위치 확인하기"
+        ],
+        "review": {
+          "score": "4.6",
+          "count": "525"
+        },
+        "benefitBadges": [
+          {
+            "text": "선착순쿠폰",
+            "type": "BENEFIT_PRIMARY"
+          }
+        ],
+        "prices": [
+          {
+            "infoText": "대실",
+            "originPriceNote": "숙소에 문의",
+            "closedInformation": "예약마감"
+          },
+          {
+            "discountRate": "23%",
+            "originPrice": "55,000",
+            "discountPrice": "42,000",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 16:00~",
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "descriptions": [
+          "평일 추천 객실 업그레이드 이벤트"
+        ],
+        "adText": "광고",
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "1019936",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "review": {
+          "score": "4.6",
+          "count": 525
+        },
+        "benefitBadges": [
+          "선착순쿠폰"
+        ],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPriceNote": "숙소에 문의",
+            "closedInformation": "예약마감"
+          },
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 55000,
+            "discountPrice": 42000,
+            "discountRate": 23,
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959829",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [],
+        "stayCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000898627"
+          },
+          {
+            "applicationType": "ADDITIONAL_ONE",
+            "couponId": "5000000000904553"
+          }
+        ],
+        "miscCoupons": [],
+        "placeNo": 1019936,
+        "adSlot": "",
+        "adSlotId": "AD_SLOT_ID_SRP",
+        "adSeq": "1029772",
+        "adTags": {
+          "adBmType": "AD_BM_TYPE_CPM",
+          "adBoostDaily": 0.78,
+          "adBoostRealtime": 0,
+          "adInventoryId": "AD_INVENTORY_ID_SRP_BLEND"
+        },
+        "positionInSlot": 10,
+        "hasRentInventory": false,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "한옥마을 5분 거리 눌러서 위치 확인하기"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "10062858",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F10062858%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/10062858?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2025/03/17/06/640/67d7be5a457493.82173609.jpg",
+        "thumbnailBadges": [
+          {
+            "id": "BADGE_LOCAL_ACCOMMODATION_ONE_OFF_PROMOTION",
+            "text": "이번주특가",
+            "type": "THUMBNAIL_PRIMARY"
+          }
+        ],
+        "category": "펜션",
+        "title": "전주 한옥마을이화고택펜션",
+        "locationDetails": [
+          "객사까지 0.8km"
+        ],
+        "review": {
+          "score": "4.7",
+          "count": "9"
+        },
+        "benefitBadges": [],
+        "prices": [
+          {
+            "discountRate": "29%",
+            "originPrice": "140,000",
+            "discountPrice": "99,000",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 15:00~"
+          }
+        ],
+        "descriptions": [
+          "[웰컴 디저트 무료]"
+        ],
+        "adText": "광고",
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "10062858",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [
+          "이번주특가"
+        ],
+        "category": "펜션",
+        "review": {
+          "score": "4.7",
+          "count": 9
+        },
+        "benefitBadges": [],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 140000,
+            "discountPrice": 99000,
+            "discountRate": 29
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959829",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [],
+        "stayCoupons": [],
+        "miscCoupons": [],
+        "placeNo": 10062858,
+        "adSlot": "",
+        "adSlotId": "AD_SLOT_ID_SRP",
+        "adSeq": "1028480",
+        "adTags": {
+          "adBmType": "AD_BM_TYPE_CPM",
+          "adBoostDaily": 0.31,
+          "adBoostRealtime": 0,
+          "adInventoryId": "AD_INVENTORY_ID_SRP_BLEND"
+        },
+        "positionInSlot": 11,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "객사까지 0.8km"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "10062905",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F10062905%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/10062905?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2025/03/18/05/640/67d90579c4b6d9.13855009.jpg",
+        "thumbnailBadges": [],
+        "category": "펜션",
+        "title": "전주 한옥마을 예당한옥펜션",
+        "locationDetails": [
+          "객사까지 0.8km"
+        ],
+        "review": {
+          "score": "4.2",
+          "count": "6"
+        },
+        "benefitBadges": [],
+        "prices": [
+          {
+            "discountPrice": "60,000",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 13:00~"
+          }
+        ],
+        "descriptions": [],
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "10062905",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "펜션",
+        "review": {
+          "score": "4.2",
+          "count": 6
+        },
+        "benefitBadges": [],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "discountPrice": 60000
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959830",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [],
+        "stayCoupons": [],
+        "miscCoupons": [],
+        "placeNo": 10062905,
+        "positionInSlot": 12,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "객사까지 0.8km"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "10065127",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F10065127%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/10065127?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2025/07/28/03/640/6886e8c4ab76b5.46545370.jpg",
+        "thumbnailBadges": [
+          {
+            "id": "BADGE_LOCAL_ACCOMMODATION_ONE_OFF_PROMOTION",
+            "text": "이번주특가",
+            "type": "THUMBNAIL_PRIMARY"
+          }
+        ],
+        "category": "펜션",
+        "title": "전주 한옥스테이515",
+        "locationDetails": [
+          "객사까지 0.7km"
+        ],
+        "review": {
+          "score": "5.0",
+          "count": "2"
+        },
+        "benefitBadges": [],
+        "prices": [
+          {
+            "discountRate": "5%",
+            "originPrice": "60,000",
+            "discountPrice": "57,000",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 15:00~"
+          }
+        ],
+        "descriptions": [],
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "10065127",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [
+          "이번주특가"
+        ],
+        "category": "펜션",
+        "review": {
+          "score": "5.0",
+          "count": 2
+        },
+        "benefitBadges": [],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 60000,
+            "discountPrice": 57000,
+            "discountRate": 5
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959830",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [],
+        "stayCoupons": [],
+        "miscCoupons": [],
+        "placeNo": 10065127,
+        "positionInSlot": 13,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "객사까지 0.7km"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "10059283",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F10059283%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/10059283?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2024/08/29/10/640/66d049db08ad55.59738160.jpg",
+        "thumbnailBadges": [],
+        "category": "3성급 호텔",
+        "title": "이비스 스타일 앰배서더호텔 전주",
+        "locationDetails": [
+          "전주한옥마을 근처에 위치"
+        ],
+        "review": {
+          "score": "4.6",
+          "count": "307"
+        },
+        "benefitBadges": [
+          {
+            "text": "선착순쿠폰",
+            "type": "BENEFIT_PRIMARY"
+          }
+        ],
+        "prices": [
+          {
+            "discountRate": "40%",
+            "originPrice": "176,000",
+            "discountPrice": "105,000",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 15:00~",
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "descriptions": [
+          "호남권 최초 Accor 브랜드 호텔, 24년 8월 그랜드 오픈!"
+        ],
+        "adText": "광고",
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "10059283",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "3성급 호텔",
+        "review": {
+          "score": "4.6",
+          "count": 307
+        },
+        "benefitBadges": [
+          "선착순쿠폰"
+        ],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 176000,
+            "discountPrice": 105000,
+            "discountRate": 40,
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959830",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [],
+        "stayCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000827945"
+          }
+        ],
+        "miscCoupons": [],
+        "placeNo": 10059283,
+        "adSlot": "",
+        "adSlotId": "AD_SLOT_ID_SRP",
+        "adSeq": "1030323",
+        "adTags": {
+          "adBmType": "AD_BM_TYPE_CPM",
+          "adBoostDaily": 0.45,
+          "adBoostRealtime": 0,
+          "adInventoryId": "AD_INVENTORY_ID_SRP_BLEND"
+        },
+        "positionInSlot": 14,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "전주한옥마을 근처에 위치"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "3012112",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F3012112%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/3012112?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2026/03/24/08/640/69c24923b08291.40709736.jpg",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "title": "전주 중화산동 에이치에비뉴 (H-Avenue)",
+        "locationDetails": [
+          "전주 한옥마을(7분) 막걸리골목(7분)"
+        ],
+        "benefitBadges": [
+          {
+            "text": "선착순쿠폰",
+            "type": "BENEFIT_PRIMARY"
+          },
+          {
+            "text": "숙소채팅가능",
+            "type": "BENEFIT_ACCENT"
+          }
+        ],
+        "prices": [
+          {
+            "discountRate": "9%",
+            "originPrice": "22,000",
+            "discountPrice": "20,000",
+            "discountPriceUnit": "원~",
+            "infoText": "대실 4시간",
+            "priceBadge": "최대할인가"
+          },
+          {
+            "discountRate": "8%",
+            "originPrice": "60,000",
+            "discountPrice": "55,000",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 16:00~",
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "descriptions": [
+          "26년3월 리뉴얼오픈, 75인치TV와 7성급 매트리스를 경험하세요"
+        ],
+        "adText": "광고",
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "3012112",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "benefitBadges": [
+          "선착순쿠폰",
+          "숙소채팅가능"
+        ],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 22000,
+            "discountPrice": 20000,
+            "discountRate": 9,
+            "priceBadge": "최대할인가"
+          },
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 60000,
+            "discountPrice": 55000,
+            "discountRate": 8,
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959830",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000904152"
+          }
+        ],
+        "stayCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000903963"
+          }
+        ],
+        "miscCoupons": [],
+        "placeNo": 3012112,
+        "adSlot": "",
+        "adSlotId": "AD_SLOT_ID_SRP",
+        "adSeq": "1029805",
+        "adTags": {
+          "adBmType": "AD_BM_TYPE_CPM",
+          "adBoostDaily": 0.46,
+          "adBoostRealtime": 0,
+          "adInventoryId": "AD_INVENTORY_ID_SRP_BLEND"
+        },
+        "positionInSlot": 15,
+        "hasRentInventory": true,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "전주 한옥마을(7분) 막걸리골목(7분)"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "1000110902",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F1000110902%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/1000110902?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2022/10/17/14/640/634d6b59b448a2.99986054.jpg",
+        "thumbnailBadges": [],
+        "category": "호텔",
+        "title": "베스트웨스턴플러스 전주호텔",
+        "locationDetails": [
+          "전주시 전주 한옥마을 도보 10분"
+        ],
+        "review": {
+          "score": "4.6",
+          "count": "1,370"
+        },
+        "benefitBadges": [
+          {
+            "text": "선착순쿠폰",
+            "type": "BENEFIT_PRIMARY"
+          }
+        ],
+        "prices": [
+          {
+            "discountRate": "79%",
+            "originPrice": "480,000",
+            "discountPrice": "97,304",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 15:00~",
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "descriptions": [
+          "#한옥마을, 객리단길 인근"
+        ],
+        "adText": "광고",
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "1000110902",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "호텔",
+        "review": {
+          "score": "4.6",
+          "count": 1370
+        },
+        "benefitBadges": [
+          "선착순쿠폰"
+        ],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 480000,
+            "discountPrice": 97304,
+            "discountRate": 79,
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959830",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [],
+        "stayCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000884615"
+          },
+          {
+            "applicationType": "ADDITIONAL_TWO",
+            "couponId": "5000000000907731"
+          }
+        ],
+        "miscCoupons": [],
+        "placeNo": 1000110902,
+        "adSlot": "",
+        "adSlotId": "AD_SLOT_ID_SRP",
+        "adSeq": "1028375",
+        "adTags": {
+          "adBmType": "AD_BM_TYPE_CPM",
+          "adBoostDaily": 0.45,
+          "adBoostRealtime": 0,
+          "adInventoryId": "AD_INVENTORY_ID_SRP_BLEND"
+        },
+        "positionInSlot": 16,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "전주시 전주 한옥마을 도보 10분"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "1000113275",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F1000113275%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/1000113275?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2021/05/11/13/640/609a85acb71b07.67185926.png",
+        "thumbnailBadges": [],
+        "category": "호텔",
+        "title": "전주 MH HOTEL 객리단길점",
+        "locationDetails": [
+          "차이나거리(걷고싶은거리) 도보 2분"
+        ],
+        "review": {
+          "score": "4.8",
+          "count": "126"
+        },
+        "benefitBadges": [],
+        "prices": [
+          {
+            "discountRate": "2%",
+            "originPrice": "90,000",
+            "discountPrice": "87,500",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 16:00~"
+          }
+        ],
+        "descriptions": [
+          "객리단길 내 위치! 한옥마을,남부야시장 도보 10분! 짐보관! 미리 주차 가능! 전객실 스타일러 구비!"
+        ],
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "1000113275",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "호텔",
+        "review": {
+          "score": "4.8",
+          "count": 126
+        },
+        "benefitBadges": [],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 90000,
+            "discountPrice": 87500,
+            "discountRate": 2
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959830",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [],
+        "stayCoupons": [],
+        "miscCoupons": [],
+        "placeNo": 1000113275,
+        "positionInSlot": 17,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "차이나거리(걷고싶은거리) 도보 2분"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "3014592",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F3014592%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/3014592?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2020/12/30/15/640/5fec1fe6350709.77466419.jpg",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "title": "전주 경원동 경원",
+        "locationDetails": [
+          "전주 한옥마을까지 도보 2-3분거리"
+        ],
+        "review": {
+          "score": "4.6",
+          "count": "562"
+        },
+        "benefitBadges": [
+          {
+            "text": "선착순쿠폰",
+            "type": "BENEFIT_PRIMARY"
+          },
+          {
+            "text": "숙소채팅가능",
+            "type": "BENEFIT_ACCENT"
+          }
+        ],
+        "prices": [
+          {
+            "discountRate": "4%",
+            "originPrice": "22,300",
+            "discountPrice": "21,300",
+            "discountPriceUnit": "원~",
+            "infoText": "대실 3시간",
+            "priceBadge": "최대할인가"
+          },
+          {
+            "infoText": "숙박",
+            "originPriceNote": "판매가 32,800",
+            "closedInformation": "예약마감"
+          }
+        ],
+        "descriptions": [
+          "최대 관광지 한옥마을 초입에 위치한 경원모텔"
+        ],
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "3014592",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "review": {
+          "score": "4.6",
+          "count": 562
+        },
+        "benefitBadges": [
+          "선착순쿠폰",
+          "숙소채팅가능"
+        ],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 22300,
+            "discountPrice": 21300,
+            "discountRate": 4,
+            "priceBadge": "최대할인가"
+          },
+          {
+            "longTermDiffDays": 1,
+            "originPriceNote": "판매가 32,800",
+            "closedInformation": "예약마감"
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959830",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000821954"
+          }
+        ],
+        "stayCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000898629"
+          }
+        ],
+        "miscCoupons": [],
+        "placeNo": 3014592,
+        "positionInSlot": 18,
+        "hasRentInventory": true,
+        "hasStayInventory": false,
+        "locationDetails": [
+          "전주 한옥마을까지 도보 2-3분거리"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "100266",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F100266%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/100266?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2026/03/19/07/640/69bba47624ab88.09400007.jpg",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "title": "전주 중화산동 엘도라도",
+        "locationDetails": [
+          "막걸리타운차량10분,한옥마을차량10분"
+        ],
+        "review": {
+          "score": "4.6",
+          "count": "2,059"
+        },
+        "benefitBadges": [
+          {
+            "text": "선착순쿠폰",
+            "type": "BENEFIT_PRIMARY"
+          },
+          {
+            "text": "숙소채팅가능",
+            "type": "BENEFIT_ACCENT"
+          }
+        ],
+        "prices": [
+          {
+            "discountRate": "9%",
+            "originPrice": "22,000",
+            "discountPrice": "20,000",
+            "discountPriceUnit": "원~",
+            "infoText": "대실 4시간",
+            "priceBadge": "최대할인가"
+          },
+          {
+            "discountRate": "24%",
+            "originPrice": "50,000",
+            "discountPrice": "38,000",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 16:00~",
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "descriptions": [
+          "ALL 리모델링! 전격 교체! [최고급 침대/65인치 TV/최고급사양 게임PC/안마의자]설치 완료!"
+        ],
+        "adText": "광고",
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "100266",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "모텔",
+        "review": {
+          "score": "4.6",
+          "count": 2059
+        },
+        "benefitBadges": [
+          "선착순쿠폰",
+          "숙소채팅가능"
+        ],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 22000,
+            "discountPrice": 20000,
+            "discountRate": 9,
+            "priceBadge": "최대할인가"
+          },
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 50000,
+            "discountPrice": 38000,
+            "discountRate": 24,
+            "priceBadge": "최대할인가"
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959830",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000904050"
+          }
+        ],
+        "stayCoupons": [
+          {
+            "applicationType": "MAIN",
+            "couponId": "5000000000887334"
+          },
+          {
+            "applicationType": "ADDITIONAL_ONE",
+            "couponId": "5000000000909655"
+          }
+        ],
+        "miscCoupons": [],
+        "placeNo": 100266,
+        "adSlot": "",
+        "adSlotId": "AD_SLOT_ID_SRP",
+        "adSeq": "1025729",
+        "adTags": {
+          "adBmType": "AD_BM_TYPE_CPM",
+          "adBoostDaily": 0.51,
+          "adBoostRealtime": 0,
+          "adInventoryId": "AD_INVENTORY_ID_SRP_BLEND"
+        },
+        "positionInSlot": 19,
+        "hasRentInventory": true,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "막걸리타운차량10분,한옥마을차량10분"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    },
+    {
+      "type": "PRODUCT_ITEM",
+      "data": {
+        "id": "3011717",
+        "action": {
+          "app": "yanoljamotel://wv?url=https%3A%2F%2Fnol.yanolja.com%2Fstay%2Fdomestic%2F3011717%3FadultCount%3D2%26checkInDate%3D2026-03-27%26checkOutDate%3D2026-03-28%26srpKeyword%3D%25EC%25A0%2584%25EC%25A3%25BC%2B%25EA%25B0%259D%25EC%2582%25AC",
+          "web": "https://nol.yanolja.com/stay/domestic/3011717?adultCount=2&checkInDate=2026-03-27&checkOutDate=2026-03-28&srpKeyword=%EC%A0%84%EC%A3%BC+%EA%B0%9D%EC%82%AC"
+        },
+        "thumbnail": "https://yaimg.yanolja.com/v5/2017/11/16/18/640/5a0d58067a16e6.23829521.JPG",
+        "thumbnailBadges": [],
+        "category": "게스트하우스",
+        "title": "전주 유정 게스트하우스",
+        "locationDetails": [
+          "객사까지 0.4km"
+        ],
+        "review": {
+          "score": "4.8",
+          "count": "21"
+        },
+        "benefitBadges": [],
+        "prices": [
+          {
+            "discountRate": "14%",
+            "originPrice": "50,000",
+            "discountPrice": "43,000",
+            "discountPriceUnit": "원~",
+            "infoText": "숙박 15:00~"
+          }
+        ],
+        "descriptions": [
+          "주차, 짐보관, 와이파이, 2층 테라스"
+        ],
+        "features": [],
+        "keyword": "전주 객사",
+        "items": []
+      },
+      "serverLogMeta": {
+        "id": "3011717",
+        "productCategory": "PRODUCT_CATEGORY_KOREA_ACCOMMODATION",
+        "thumbnailBadges": [],
+        "category": "게스트하우스",
+        "review": {
+          "score": "4.8",
+          "count": 21
+        },
+        "benefitBadges": [],
+        "prices": [
+          {
+            "longTermDiffDays": 1,
+            "originPrice": 50000,
+            "discountPrice": 43000,
+            "discountRate": 14
+          }
+        ],
+        "filter": {
+          "codeFilter": {},
+          "rangeFilter": {},
+          "productStatusFilter": {}
+        },
+        "listStamp": "1774593959830",
+        "checkInDate": "2026-03-27",
+        "checkOutDate": "2026-03-28",
+        "rentCoupons": [],
+        "stayCoupons": [],
+        "miscCoupons": [],
+        "placeNo": 3011717,
+        "positionInSlot": 20,
+        "hasStayInventory": true,
+        "locationDetails": [
+          "객사까지 0.4km"
+        ],
+        "transactionId": "",
+        "keyword": "전주 객사",
+        "tabName": "국내숙소",
+        "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+        "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+        "roomPeople": [
+          {
+            "adult": 2,
+            "childages": []
+          }
+        ],
+        "keywords": []
+      }
+    }
+  ],
+  "paging": {
+    "isLast": false,
+    "current": 1,
+    "total": 13
+  },
+  "noProductResult": false,
+  "spellCorrection": "",
+  "noResultBanners": [],
+  "serverLogMeta": {
+    "keyword": "전주 객사",
+    "tabName": "국내숙소",
+    "tabCategory": "TAB_CATEGORY_KOREA_ACCOMMODATION",
+    "sortType": "PRODUCT_LIST_COMMON_SORT_RECOMMEND",
+    "checkInDate": "2026-03-27",
+    "checkOutDate": "2026-03-28",
+    "roomPeople": [
+      {
+        "adult": 2,
+        "childages": []
+      }
+    ],
+    "correctedKeyword": "",
+    "filter": {
+      "codeFilter": {},
+      "rangeFilter": {},
+      "productStatusFilter": {}
+    },
+    "resultCount": 248
+  }
+}

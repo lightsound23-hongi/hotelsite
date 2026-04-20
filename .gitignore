@@ -39,3 +39,27 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# firebase
+.firebase/
+dist/
+functions/node_modules/
+
+# test/debug files
+*.log
+*.txt
+test_*.js
+test_*.mjs
+debug_*.js
+investigate_*.js
+seed_*.js
+cleanup_*.js
+create_*.js
+search_*.js
+test-results/
+
+# data files (Excel 등 개인 데이터)
+data/
+
+# vs code
+.vscode/

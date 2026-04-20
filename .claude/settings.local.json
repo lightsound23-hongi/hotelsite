@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(npx next *)",
+      "Bash(NEXT_TURBOPACK=0 npx next build)",
+      "Bash(node -e \"const p=require\\('./node_modules/next/package.json'\\); console.log\\(p.version\\)\")",
+      "Bash(firebase deploy *)",
+      "Bash(firebase firestore:delete pos_bunker_sales --recursive --force)",
+      "Bash(firebase firestore:delete stores --recursive --force)",
+      "Bash(firebase firestore:delete pos_bunker_sales --recursive --force --project hotelsite-v1-012)",
+      "Bash(firebase firestore:delete stores --recursive --force --project hotelsite-v1-012)",
+      "Bash(xargs grep *)",
+      "Bash(firebase functions:delete dailyFavoritePriceUpdate --region us-central1 --force)",
+      "Bash(node cleanup_loungeb1.js)"
+    ]
+  }
+}
