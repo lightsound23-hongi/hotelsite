@@ -93,33 +93,6 @@ const EVENT_TYPE_STYLE: Record<string, { bg: string; text: string }> = {
     "지역축제":{ bg: "bg-emerald-50", text: "text-emerald-600" },
 };
 
-const STAFF_LIST = ["김아란", "이영희", "박지민", "최현우", "정다은"];
-const MEMO_TEMPLATES = [
-    "객실 만실 예상, 추가 어메니티 주문 확인 필요",
-    "지하 라벨링 점검 완료, 특이사항 없음",
-    "6층 라운지 단체 예약 (15명) 오후 8시",
-    "입구 조명 센서 교체 필요 (시설팀 요청)",
-    "오늘 국밥 식자재 재고 충분함"
-];
-
-const EMBEDDED_DATA = Array.from({ length: 30 }, (_, i) => {
-    const day = i + 1;
-    const today = new Date();
-    const date = new Date(today.getFullYear(), today.getMonth(), day);
-    const dateStr = `${today.getFullYear()}-${(today.getMonth() + 1).toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
-    const getSales = (base: number, seed: number) => base + Math.floor(((Math.sin(day + seed) + 1) / 2) * 500000);
-
-    // Assign pseudo-random staff and memos
-    const dayStaff = STAFF_LIST[day % STAFF_LIST.length];
-    const dayMemo = day === today.getDate() ? "현장 대시보드 시스템 V1.14.0 정식 가동 중" : MEMO_TEMPLATES[day % MEMO_TEMPLATES.length];
-
-    return [
-        { id: `hotel_${dateStr} `, storeId: "hotel", name: "호텔 객실", sales: getSales(1550000, 1), date: { toDate: () => date }, staff: dayStaff, memo: dayMemo },
-        { id: `gukbap_${dateStr} `, storeId: "gukbap", name: "1층 국밥 레스토랑", sales: getSales(780000, 2), date: { toDate: () => date }, staff: dayStaff, memo: dayMemo },
-        { id: `lounge6_${dateStr} `, storeId: "lounge6", name: "6층 라운지 바", sales: getSales(1250000, 3), date: { toDate: () => date }, staff: dayStaff, memo: dayMemo },
-        { id: `loungeb1_${dateStr} `, storeId: "loungeb1", name: "B1 VIP 라운지", sales: getSales(890000, 4), date: { toDate: () => date }, staff: dayStaff, memo: dayMemo }
-    ];
-}).flat();
 
 const STORES = [
     { id: 'hotel', name: '호텔 운영', color: '#4f46e5', icon: Building2, bg: 'bg-blue-50' },
@@ -237,7 +210,9 @@ export default function MainDashboard() {
     const [quickNote, setQuickNote] = useState("");
     const [isSavingNote, setIsSavingNote] = useState(false);
     const [posSales, setPosSales] = useState<any[]>([]);
+    const [storeData, setStoreData] = useState<any[]>([]);
 
+    // pos_bunker_sales 실시간
     useEffect(() => {
         const q = query(collection(db, "pos_bunker_sales"), orderBy("paidAt", "desc"));
         const unsubscribe = onSnapshot(q, (snapshot) => {
@@ -256,6 +231,30 @@ export default function MainDashboard() {
             setPosSales(sales);
         });
         return () => unsubscribe();
+    }, []);
+
+    // stores 컬렉션 실시간 (실제 매출 데이터)
+    useEffect(() => {
+        const STORE_NAME: Record<string, string> = {
+            hotel: "호텔 운영", gukbap: "조식당", lounge6: "더 테라스", loungeb1: "벙커 라운지"
+        };
+        const q = query(collection(db, "stores"), orderBy("date", "desc"));
+        const unsub = onSnapshot(q, (snapshot) => {
+            const data = snapshot.docs.map(doc => {
+                const d = doc.data();
+                return {
+                    id: doc.id,
+                    storeId: d.storeId,
+                    name: STORE_NAME[d.storeId] || d.storeId,
+                    sales: d.sales || 0,
+                    date: d.date?.toDate() || new Date(),
+                    staff: d.staff || "-",
+                    memo: d.details || "-"
+                };
+            });
+            setStoreData(data);
+        });
+        return () => unsub();
     }, []);
 
     useEffect(() => {
@@ -277,12 +276,9 @@ export default function MainDashboard() {
     });
 
     useEffect(() => {
-        // Combine Embedded Data (excluding dummy bunker lounge) with Real POS Sales
-        const dummyData = EMBEDDED_DATA
-            .filter(d => d.storeId !== "loungeb1")
-            .map(d => ({ ...d, date: d.date.toDate() }));
-        
-        setAllData([...dummyData, ...posSales]);
+        // stores 컬렉션(hotel/gukbap/lounge6) + POS bunker 매출 합산
+        const nonBunker = storeData.filter(d => d.storeId !== "loungeb1");
+        setAllData([...nonBunker, ...posSales]);
 
         // Real-time Entry Status Check (Today)
         const todayStart = startOfDay(new Date());
@@ -333,7 +329,7 @@ export default function MainDashboard() {
             unsubTasks();
             unsubShifts();
         };
-    }, [posSales]);
+    }, [storeData, posSales]);
 
     const handleQuickNoteSave = async () => {
         if (!quickNote.trim()) return;
@@ -463,8 +459,6 @@ export default function MainDashboard() {
                     value={`₩${(todayTotal / 10000).toLocaleString()} (만)`}
                     subValue={`${format(todayDate, "yyyy년 M월 d일")} 기준`}
                     icon={DollarSign}
-                    trend="up"
-                    trendValue="12.4%"
                     colorClass="bg-indigo-50 text-indigo-600"
                 />
                 <StatCard
@@ -669,7 +663,7 @@ export default function MainDashboard() {
                         .filter(e => isAfter(parseISO(e.date), today) || format(parseISO(e.date), "yyyy-MM-dd") === format(today, "yyyy-MM-dd"))
                         .slice(0, 4);
                     return (
-                        <Card className="lg:col-span-3 border-none shadow-sm bg-white overflow-hidden flex flex-col h-[500px]">
+                        <Card className="lg:col-span-3 border-none shadow-sm bg-white overflow-hidden flex flex-col min-h-[400px] lg:h-[500px]">
                             <div className="h-12 bg-amber-500 flex items-center px-4 shrink-0">
                                 <span className="text-xs font-black uppercase tracking-widest flex items-center gap-2 text-white">
                                     <CalendarIcon size={14} /> 다가오는 일정
@@ -713,7 +707,7 @@ export default function MainDashboard() {
                 })()}
 
                 {/* Compact Integrated Notepad Desk - 3/12 columns */}
-                <Card className="lg:col-span-3 border-none shadow-sm bg-white overflow-hidden flex flex-col h-[500px]">
+                <Card className="lg:col-span-3 border-none shadow-sm bg-white overflow-hidden flex flex-col min-h-[400px] lg:h-[500px]">
                     <CardHeader className="p-0">
                         <div className="flex h-12">
                             <button
@@ -745,7 +739,7 @@ export default function MainDashboard() {
                             </button>
                         </div>
                     </CardHeader>
-                    <CardContent className="p-4 flex flex-col gap-4 overflow-hidden h-[calc(500px-48px)]">
+                    <CardContent className="p-4 flex flex-col gap-4 overflow-hidden flex-1">
                         <div className="relative group/input">
                             <Textarea 
                                 placeholder={activeNotepadTab === 'work' ? "오늘 수행할 업무 입력 (캘린더 연동)..." : "기억해야 할 내용 기록..."}
@@ -775,19 +769,9 @@ export default function MainDashboard() {
                                 (() => {
                                     const nowH = new Date().getHours() + new Date().getMinutes() / 60;
                                     const toH = (t: string) => { const [h, m] = t.split(":").map(Number); return h + m / 60; };
-                                    const STAFF_SCHEDULE = [
-                                        { worker: "장석윤", store: "호텔 운영", start: "08:00", end: "16:00" },
-                                        { worker: "공유란", store: "조식당", start: "12:00", end: "21:00" },
-                                        { worker: "박인애", store: "더 테라스", start: "07:00", end: "13:00" },
-                                        { worker: "이영희", store: "벙커 라운지", start: "09:00", end: "17:00" },
-                                        { worker: "최지수", store: "호텔 운영", start: "10:00", end: "19:00" },
-                                    ];
-                                    const all = [
-                                        ...STAFF_SCHEDULE.map((s: { worker: string; store: string; start: string; end: string }) => ({
-                                            worker: s.worker, store: s.store, startTime: s.start, endTime: s.end, isDummy: true
-                                        })),
-                                        ...todayShifts.map((s: any) => ({ worker: s.worker, store: s.store, startTime: s.startTime, endTime: s.endTime, isDummy: false }))
-                                    ] as { worker: string; store: string; startTime: string; endTime: string; isDummy: boolean }[];
+                                    const all = todayShifts.map((s: any) => ({
+                                        worker: s.worker, store: s.store, startTime: s.startTime, endTime: s.endTime
+                                    })) as { worker: string; store: string; startTime: string; endTime: string }[];
                                     const onNow = all.filter(s => toH(s.startTime) <= nowH && nowH < toH(s.endTime));
                                     const upcoming = all.filter(s => toH(s.startTime) > nowH);
                                     const done = all.filter(s => toH(s.endTime) <= nowH);
@@ -806,7 +790,6 @@ export default function MainDashboard() {
                                                             </div>
                                                             <div className="text-right">
                                                                 <p className="text-[10px] font-black text-emerald-700 tabular-nums">{s.startTime} ~ {s.endTime}</p>
-                                                                {s.isDummy && <span className="text-[8px] text-slate-300">더미</span>}
                                                             </div>
                                                         </div>
                                                     ))}
