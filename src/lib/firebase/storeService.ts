@@ -14,7 +14,6 @@ import {
     Timestamp
 } from "firebase/firestore";
 import { StoreId, StoreData } from "@/types";
-import { DUMMY_STORES_DATA } from "./dummyData";
 
 export async function saveStoreDataBulk(storeId: string, data: Omit<StoreData, 'id' | 'storeId' | 'updatedAt'>[]) {
     const batch = writeBatch(db);
@@ -80,19 +79,10 @@ export const getStoreData = async (storeId: StoreId, limitCount = 100): Promise<
             };
         }) as StoreData[];
 
-        if (dataArr.length === 0) {
-            if (storeId === "gukbap") return [];
-            return DUMMY_STORES_DATA
-                .filter(d => d.storeId === storeId)
-                .map(d => ({ ...d, date: d.date.toDate() })) as StoreData[];
-        }
         return dataArr;
     } catch (e) {
-        console.error("getStoreData fallback:", e);
-        if (storeId === "gukbap") return [];
-        return DUMMY_STORES_DATA
-            .filter(d => d.storeId === storeId)
-            .map(d => ({ ...d, date: d.date.toDate() })) as StoreData[];
+        console.error("getStoreData error:", e);
+        return [];
     }
 };
 
@@ -134,21 +124,10 @@ export const getAllStoresData = async (startDate?: Date, endDate?: Date): Promis
             };
         }) as StoreData[];
 
-        if (dataArr.length === 0) {
-            console.log("⚠️ No data in Firestore - using DUMMY FALLBACK");
-            return DUMMY_STORES_DATA.map(d => ({
-                ...d,
-                date: d.date.toDate()
-            })) as StoreData[];
-        }
-
         return dataArr;
     } catch (error) {
-        console.error("getAllStoresData fallback:", error);
-        return DUMMY_STORES_DATA.map(d => ({
-            ...d,
-            date: d.date.toDate()
-        })) as StoreData[];
+        console.error("getAllStoresData error:", error);
+        return [];
     }
 };
 

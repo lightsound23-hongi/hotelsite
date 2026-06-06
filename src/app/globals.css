@@ -2,7 +2,58 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* v1.18.10: Pretendard 한글 폰트 (전주관광호텔 톤) */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
+
 @custom-variant dark (&:is(.dark *));
+
+/*
+ * v1.18.10: 글로벌 색상 재매핑 — 전주관광호텔 럭셔리 톤
+ * indigo → emerald (Deep Forest Green, 메인 호텔 색)
+ * violet → stone (Warm Charcoal, 중간 톤)
+ * fuchsia → emerald-deep (그라데이션 종착점)
+ * 661곳 일괄 적용 — 보라/바이올렛/푸시아 인스타 감성 제거
+ */
+@theme {
+  --color-indigo-50:  #ecfdf5;  /* emerald-50 */
+  --color-indigo-100: #d1fae5;  /* emerald-100 */
+  --color-indigo-200: #a7f3d0;  /* emerald-200 */
+  --color-indigo-300: #6ee7b7;  /* emerald-300 */
+  --color-indigo-400: #34d399;  /* emerald-400 */
+  --color-indigo-500: #10b981;  /* emerald-500 */
+  --color-indigo-600: #047857;  /* emerald-700 (호텔 메인) */
+  --color-indigo-700: #065f46;  /* emerald-800 */
+  --color-indigo-800: #064e3b;  /* emerald-900 */
+  --color-indigo-900: #022c22;  /* emerald-950 */
+  --color-indigo-950: #022c22;  /* emerald-950 */
+
+  --color-violet-50:  #fafaf9;  /* stone-50 */
+  --color-violet-100: #f5f5f4;  /* stone-100 */
+  --color-violet-200: #e7e5e4;  /* stone-200 */
+  --color-violet-300: #d6d3d1;  /* stone-300 */
+  --color-violet-400: #78716c;  /* stone-500 */
+  --color-violet-500: #57534e;  /* stone-600 */
+  --color-violet-600: #44403c;  /* stone-700 */
+  --color-violet-700: #292524;  /* stone-800 */
+  --color-violet-800: #1c1917;  /* stone-900 */
+  --color-violet-900: #1c1917;  /* stone-900 */
+  --color-violet-950: #0c0a09;  /* stone-950 */
+
+  --color-fuchsia-50:  #fffbeb;  /* amber-50 */
+  --color-fuchsia-100: #fef3c7;  /* amber-100 */
+  --color-fuchsia-200: #fde68a;  /* amber-200 */
+  --color-fuchsia-300: #fcd34d;  /* amber-300 (warm gold accent) */
+  --color-fuchsia-400: #fbbf24;  /* amber-400 */
+  --color-fuchsia-500: #022c22;  /* emerald-950 — 그라데이션 종착점 */
+  --color-fuchsia-600: #022c22;  /* emerald-950 */
+  --color-fuchsia-700: #022c22;
+  --color-fuchsia-800: #022c22;
+  --color-fuchsia-900: #022c22;
+  --color-fuchsia-950: #022c22;
+
+  /* Pretendard 폰트 글로벌 */
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
 
 @theme inline {
   --color-background: var(--background);
@@ -31,26 +82,27 @@
 }
 
 :root {
-  --background: hsl(0 0% 100%);
-  --foreground: hsl(222.2 84% 4.9%);
+  /* v1.18.10: 전주관광호텔 럭셔리 톤 */
+  --background: hsl(40 33% 98%);          /* warm ivory */
+  --foreground: hsl(20 14% 4%);           /* warm charcoal */
   --card: hsl(0 0% 100%);
-  --card-foreground: hsl(222.2 84% 4.9%);
+  --card-foreground: hsl(20 14% 4%);
   --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(222.2 84% 4.9%);
-  --primary: hsl(221.2 83.2% 53.3%);
-  --primary-foreground: hsl(210 40% 98%);
-  --secondary: hsl(210 40% 96.1%);
-  --secondary-foreground: hsl(222.2 47.4% 11.2%);
-  --muted: hsl(210 40% 96.1%);
-  --muted-foreground: hsl(215.4 16.3% 46.9%);
-  --accent: hsl(210 40% 96.1%);
-  --accent-foreground: hsl(222.2 47.4% 11.2%);
-  --destructive: hsl(0 84.2% 60.2%);
-  --destructive-foreground: hsl(210 40% 98%);
-  --border: hsl(214.3 31.8% 91.4%);
-  --input: hsl(214.3 31.8% 91.4%);
-  --ring: hsl(221.2 83.2% 53.3%);
-  --radius: 0.5rem;
+  --popover-foreground: hsl(20 14% 4%);
+  --primary: hsl(160 84% 22%);            /* emerald-800 (호텔 메인) */
+  --primary-foreground: hsl(40 33% 98%);
+  --secondary: hsl(40 14% 95%);           /* warm beige */
+  --secondary-foreground: hsl(160 84% 14%);
+  --muted: hsl(40 14% 95%);
+  --muted-foreground: hsl(20 6% 45%);
+  --accent: hsl(43 96% 56%);              /* warm gold accent */
+  --accent-foreground: hsl(160 84% 14%);
+  --destructive: hsl(0 72% 51%);
+  --destructive-foreground: hsl(40 33% 98%);
+  --border: hsl(40 14% 90%);
+  --input: hsl(40 14% 90%);
+  --ring: hsl(160 84% 22%);
+  --radius: 0.75rem;                       /* 라운드 약간 더 */
 }
 
 .dark {

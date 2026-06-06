@@ -15,6 +15,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { db } from "@/lib/firebase/config";
 import { collection, query, orderBy, onSnapshot, Timestamp } from "firebase/firestore";
+import { getPmsDateRangeSalesAccrual as getPmsDateRangeSales } from "@/lib/firebase/pmsService";
 import {
     format, subDays, startOfMonth, endOfMonth, isSameDay,
     eachDayOfInterval, startOfDay, endOfDay, subMonths,
@@ -25,35 +26,14 @@ import Link from "next/link";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const STORES = [
-    { id: "hotel",    name: "호텔 운영",   color: "#4f46e5", icon: Building2, bg: "bg-indigo-50" },
+    { id: "hotel",    name: "호텔 운영",   color: "#065f46", icon: Building2, bg: "bg-indigo-50" },
     { id: "gukbap",   name: "조식당",      color: "#f43f5e", icon: Utensils,  bg: "bg-rose-50" },
     { id: "lounge6",  name: "더 테라스",   color: "#f59e0b", icon: Coffee,    bg: "bg-amber-50" },
     { id: "loungeb1", name: "벙커 라운지", color: "#10b981", icon: Moon,      bg: "bg-emerald-50" },
 ];
 const GOAL_MONTHLY = 200_000_000;
-const fmt = (n: number) => `₩${(n / 10000).toLocaleString()}만`;
-const fmtB = (n: number) => n >= 100_000_000 ? `${(n / 100_000_000).toFixed(2)}억` : `${(n / 10_000).toLocaleString()}만`;
-
-// ─── Fake embedded data (same seed as dashboard) ─────────────────────────────
-function buildEmbedded() {
-    const STAFF = ["김아란", "이영희", "박지민", "최현우", "정다은"];
-    const today = new Date();
-    const rows: any[] = [];
-    for (let monthOffset = 0; monthOffset <= 2; monthOffset++) {
-        const base = subMonths(today, monthOffset);
-        const daysInM = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
-        for (let day = 1; day <= daysInM; day++) {
-            const date = new Date(base.getFullYear(), base.getMonth(), day);
-            if (date > today) continue;
-            const getSales = (b: number, seed: number) =>
-                b + Math.floor(((Math.sin(day + seed + monthOffset * 10) + 1) / 2) * 500_000);
-            STORES.forEach((s, si) => {
-                rows.push({ storeId: s.id, sales: getSales(1_200_000 + si * 200_000, si + 1), date });
-            });
-        }
-    }
-    return rows;
-}
+const fmt = (n: number) => `₩${Math.round(n).toLocaleString("ko-KR")}`;
+const fmtB = (n: number) => Math.round(n).toLocaleString("ko-KR");
 
 type Period = "week" | "month" | "last_month";
 
@@ -115,27 +95,44 @@ function generateInsights(filtered: any[], prev: any[], period: Period) {
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 export default function AIReportPage() {
-    const [posSales, setPosSales] = useState<any[]>([]);
+    const [storeRows, setStoreRows] = useState<any[]>([]);
+    const [pmsRows, setPmsRows] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
     const [period, setPeriod] = useState<Period>("month");
     const printRef = useRef<HTMLDivElement>(null);
 
+    // stores 컬렉션 실시간 (gukbap / lounge6 / loungeb1)
     useEffect(() => {
-        const q = query(collection(db, "pos_bunker_sales"), orderBy("paidAt", "desc"));
+        const q = query(collection(db, "stores"), orderBy("date", "desc"));
         const unsub = onSnapshot(q, (snap) => {
-            setPosSales(snap.docs.map((doc) => {
-                const d = doc.data();
-                return { storeId: "loungeb1", sales: d.totalAmount, date: d.paidAt?.toDate() || new Date() };
+            setStoreRows(snap.docs.map((d) => {
+                const x = d.data();
+                return {
+                    storeId: x.storeId,
+                    sales: x.sales || 0,
+                    date: x.date?.toDate?.() ?? new Date(),
+                };
             }));
             setLoading(false);
         });
         return () => unsub();
     }, []);
 
-    const allData = useMemo(() => {
-        const embedded = buildEmbedded().filter((d) => d.storeId !== "loungeb1");
-        return [...embedded, ...posSales];
-    }, [posSales]);
+    // PMS 최근 90일 호텔 매출
+    useEffect(() => {
+        const today = new Date();
+        const start = format(subDays(today, 90), "yyyy-MM-dd");
+        const end = format(today, "yyyy-MM-dd");
+        getPmsDateRangeSales(start, end).then((res) => {
+            setPmsRows(res.map((r) => ({
+                storeId: "hotel",
+                sales: r.summary.totalRoomSales,
+                date: new Date(r.date + "T12:00:00"),
+            })));
+        }).catch(() => setPmsRows([]));
+    }, []);
+
+    const allData = useMemo(() => [...storeRows, ...pmsRows], [storeRows, pmsRows]);
 
     const { filtered, prev, periodLabel, prevLabel } = useMemo(() => {
         const today = new Date();
@@ -191,8 +188,8 @@ export default function AIReportPage() {
         const storePrev = prev.filter((d) => d.storeId === s.id);
         return {
             name: s.name,
-            이번기간: Math.round(storeFiltered.reduce((a, b) => a + b.sales, 0) / 10000),
-            이전기간: Math.round(storePrev.reduce((a, b) => a + b.sales, 0) / 10000),
+            이번기간: Math.round(storeFiltered.reduce((a, b) => a + b.sales, 0)),
+            이전기간: Math.round(storePrev.reduce((a, b) => a + b.sales, 0)),
         };
     });
 
@@ -331,8 +328,8 @@ export default function AIReportPage() {
                                     <AreaChart data={trendData}>
                                         <defs>
                                             <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.15} />
-                                                <stop offset="95%" stopColor="#4f46e5" stopOpacity={0} />
+                                                <stop offset="5%" stopColor="#065f46" stopOpacity={0.15} />
+                                                <stop offset="95%" stopColor="#065f46" stopOpacity={0} />
                                             </linearGradient>
                                         </defs>
                                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
@@ -342,7 +339,7 @@ export default function AIReportPage() {
                                             contentStyle={{ borderRadius: "12px", border: "none", boxShadow: "0 10px 25px rgba(0,0,0,0.1)" }}
                                             formatter={(v: any) => [fmt(v), "총 매출"]}
                                         />
-                                        <Area type="monotone" dataKey="total" stroke="#4f46e5" strokeWidth={3} fill="url(#grad)" activeDot={{ r: 5 }} />
+                                        <Area type="monotone" dataKey="total" stroke="#065f46" strokeWidth={3} fill="url(#grad)" activeDot={{ r: 5 }} />
                                     </AreaChart>
                                 </ResponsiveContainer>
                             </div>
@@ -395,13 +392,13 @@ export default function AIReportPage() {
                             <CardContent>
                                 <div className="h-[220px] chart-220">
                                     <ResponsiveContainer width="100%" height="100%">
-                                        <BarChart data={analysis.storePerf.map((s) => ({ name: s.name, 이번기간: Math.round(s.total / 10000), 이전기간: Math.round(s.prev / 10000) }))}>
+                                        <BarChart data={analysis.storePerf.map((s) => ({ name: s.name, 이번기간: Math.round(s.total), 이전기간: Math.round(s.prev) }))}>
                                             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
                                             <XAxis dataKey="name" fontSize={9} tick={{ fill: "#94a3b8", fontWeight: 700 }} axisLine={false} tickLine={false} />
                                             <YAxis tickFormatter={(v) => `${v}만`} fontSize={9} tick={{ fill: "#94a3b8" }} axisLine={false} tickLine={false} />
                                             <Tooltip contentStyle={{ borderRadius: "10px", border: "none" }} formatter={(v: any) => [`${v}만원`, ""]} />
                                             <Legend wrapperStyle={{ fontSize: "10px" }} />
-                                            <Bar dataKey="이번기간" fill="#4f46e5" radius={[4, 4, 0, 0]} />
+                                            <Bar dataKey="이번기간" fill="#065f46" radius={[4, 4, 0, 0]} />
                                             <Bar dataKey="이전기간" fill="#cbd5e1" radius={[4, 4, 0, 0]} />
                                         </BarChart>
                                     </ResponsiveContainer>
@@ -420,7 +417,7 @@ export default function AIReportPage() {
                                         <RadarChart data={radarData}>
                                             <PolarGrid stroke="#f1f5f9" />
                                             <PolarAngleAxis dataKey="name" tick={{ fontSize: 9, fill: "#94a3b8", fontWeight: 700 }} />
-                                            <Radar name="이번기간" dataKey="이번기간" stroke="#4f46e5" fill="#4f46e5" fillOpacity={0.2} />
+                                            <Radar name="이번기간" dataKey="이번기간" stroke="#065f46" fill="#065f46" fillOpacity={0.2} />
                                             <Radar name="이전기간" dataKey="이전기간" stroke="#cbd5e1" fill="#cbd5e1" fillOpacity={0.1} />
                                             <Legend wrapperStyle={{ fontSize: "10px" }} />
                                             <Tooltip contentStyle={{ borderRadius: "10px", border: "none" }} />
@@ -604,7 +601,7 @@ export default function AIReportPage() {
                                 JEONJU TOURIST HOTEL
                             </div>
                             <div style={{ fontSize: "9px", color: "#64748b", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "8px" }}>
-                                HARMONY GROUP · v1.14.0
+                                HARMONY GROUP · v1.18.23
                             </div>
                             <div style={{ fontSize: "26px", fontWeight: "900", color: analysis.change >= 0 ? "#059669" : "#dc2626", lineHeight: "1" }}>
                                 {analysis.change >= 0 ? "▲" : "▼"} {Math.abs(analysis.change).toFixed(1)}%
@@ -616,12 +613,12 @@ export default function AIReportPage() {
 
                 {/* ── 1. 핵심 성과 지표 ── */}
                 <div style={{ marginBottom: "13px" }}>
-                    <div style={{ fontSize: "10px", fontWeight: "800", color: "#4f46e5", borderLeft: "4px solid #4f46e5", paddingLeft: "8px", marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                    <div style={{ fontSize: "10px", fontWeight: "800", color: "#065f46", borderLeft: "4px solid #065f46", paddingLeft: "8px", marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.06em" }}>
                         1. 핵심 성과 지표 (KPI)
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "8px" }}>
                         {[
-                            { label: "기간 총 매출", value: fmtB(analysis.total), sub: `전기 ${fmtB(analysis.prevTotal)}`, accent: "#4f46e5" },
+                            { label: "기간 총 매출", value: fmtB(analysis.total), sub: `전기 ${fmtB(analysis.prevTotal)}`, accent: "#065f46" },
                             { label: "전기 대비", value: `${analysis.change >= 0 ? "+" : ""}${analysis.change.toFixed(1)}%`, sub: `기준: ${prevLabel}`, accent: analysis.change >= 0 ? "#059669" : "#dc2626" },
                             { label: "목표 달성률", value: `${analysis.goalRate.toFixed(1)}%`, sub: `목표: ${fmtB(analysis.goal)}`, accent: "#d97706" },
                             { label: "일 평균 매출", value: fmt(analysis.avgDay), sub: "전 지점 합산", accent: "#0f172a" },
@@ -637,7 +634,7 @@ export default function AIReportPage() {
 
                 {/* ── 2. 지점별 성과 ── */}
                 <div style={{ marginBottom: "13px" }}>
-                    <div style={{ fontSize: "10px", fontWeight: "800", color: "#4f46e5", borderLeft: "4px solid #4f46e5", paddingLeft: "8px", marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                    <div style={{ fontSize: "10px", fontWeight: "800", color: "#065f46", borderLeft: "4px solid #065f46", paddingLeft: "8px", marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.06em" }}>
                         2. 지점별 성과 현황
                     </div>
                     <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "11px" }}>
@@ -657,7 +654,7 @@ export default function AIReportPage() {
                                             <span style={{ display: "inline-block", width: "8px", height: "8px", borderRadius: "50%", backgroundColor: s.color, marginRight: "6px" }} />
                                             {s.name}
                                         </td>
-                                        <td style={{ padding: "8px 10px", textAlign: "center", fontWeight: "900", color: "#4f46e5" }}>{fmt(s.total)}</td>
+                                        <td style={{ padding: "8px 10px", textAlign: "center", fontWeight: "900", color: "#065f46" }}>{fmt(s.total)}</td>
                                         <td style={{ padding: "8px 10px", textAlign: "center", color: "#64748b" }}>{fmt(s.prev)}</td>
                                         <td style={{ padding: "8px 10px", textAlign: "center", fontWeight: "900", color: s.change >= 0 ? "#059669" : "#dc2626" }}>
                                             {s.change >= 0 ? "▲" : "▼"} {Math.abs(s.change).toFixed(1)}%
@@ -687,7 +684,7 @@ export default function AIReportPage() {
 
                 {/* ── 3. 목표 달성 현황 ── */}
                 <div style={{ marginBottom: "13px" }}>
-                    <div style={{ fontSize: "10px", fontWeight: "800", color: "#4f46e5", borderLeft: "4px solid #4f46e5", paddingLeft: "8px", marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                    <div style={{ fontSize: "10px", fontWeight: "800", color: "#065f46", borderLeft: "4px solid #065f46", paddingLeft: "8px", marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.06em" }}>
                         3. 목표 달성 현황
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: "16px", alignItems: "center", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "14px 16px", backgroundColor: "#fafafa" }}>
@@ -695,7 +692,7 @@ export default function AIReportPage() {
                             <div style={{ fontSize: "11px", color: "#64748b", marginBottom: "4px" }}>기간 목표</div>
                             <div style={{ fontSize: "22px", fontWeight: "900", color: "#0f172a" }}>{fmtB(analysis.goal)}</div>
                             <div style={{ fontSize: "11px", color: "#64748b", marginTop: "8px" }}>달성 금액</div>
-                            <div style={{ fontSize: "22px", fontWeight: "900", color: "#4f46e5" }}>{fmtB(analysis.total)}</div>
+                            <div style={{ fontSize: "22px", fontWeight: "900", color: "#065f46" }}>{fmtB(analysis.total)}</div>
                         </div>
                         <div>
                             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px" }}>
@@ -710,7 +707,7 @@ export default function AIReportPage() {
                                 }} />
                             </div>
                             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px", marginTop: "8px" }}>
-                                {[{ label: "달성", val: fmtB(analysis.total), c: "#4f46e5" }, { label: "부족", val: fmtB(Math.max(0, analysis.goal - analysis.total)), c: "#dc2626" }, { label: "달성률", val: `${analysis.goalRate.toFixed(1)}%`, c: "#d97706" }].map(r => (
+                                {[{ label: "달성", val: fmtB(analysis.total), c: "#065f46" }, { label: "부족", val: fmtB(Math.max(0, analysis.goal - analysis.total)), c: "#dc2626" }, { label: "달성률", val: `${analysis.goalRate.toFixed(1)}%`, c: "#d97706" }].map(r => (
                                     <div key={r.label} style={{ textAlign: "center", border: "1px solid #e2e8f0", borderRadius: "5px", padding: "6px" }}>
                                         <div style={{ fontSize: "8px", color: "#94a3b8", textTransform: "uppercase" }}>{r.label}</div>
                                         <div style={{ fontSize: "13px", fontWeight: "900", color: r.c }}>{r.val}</div>
@@ -723,7 +720,7 @@ export default function AIReportPage() {
 
                 {/* ── 4. AI 분석 인사이트 & 경영 제언 ── */}
                 <div style={{ marginBottom: "14px" }}>
-                    <div style={{ fontSize: "10px", fontWeight: "800", color: "#4f46e5", borderLeft: "4px solid #4f46e5", paddingLeft: "8px", marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                    <div style={{ fontSize: "10px", fontWeight: "800", color: "#065f46", borderLeft: "4px solid #065f46", paddingLeft: "8px", marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.06em" }}>
                         4. AI 분석 인사이트 &amp; 경영 제언
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
@@ -747,7 +744,7 @@ export default function AIReportPage() {
 
                 {/* ── 5. 종합 코멘트 & 결재란 ── */}
                 <div style={{ marginBottom: "20px" }}>
-                    <div style={{ fontSize: "10px", fontWeight: "800", color: "#4f46e5", borderLeft: "4px solid #4f46e5", paddingLeft: "8px", marginBottom: "12px", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                    <div style={{ fontSize: "10px", fontWeight: "800", color: "#065f46", borderLeft: "4px solid #065f46", paddingLeft: "8px", marginBottom: "12px", textTransform: "uppercase", letterSpacing: "0.06em" }}>
                         5. 종합 경영 코멘트
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginBottom: "14px" }}>

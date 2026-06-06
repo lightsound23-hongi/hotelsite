@@ -31,7 +31,7 @@ const HOUR_END = 24;    // 24시까지
 const TOTAL_HOURS = HOUR_END - HOUR_START;
 
 const SHIFT_COLORS = [
-    "#6366f1", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6",
+    "#047857", "#10b981", "#f59e0b", "#ef4444", "#44403c",
     "#06b6d4", "#f97316", "#ec4899", "#84cc16", "#14b8a6",
 ];
 
@@ -39,36 +39,6 @@ const TIME_OPTIONS: string[] = [];
 for (let h = 0; h < 25; h++) {
     TIME_OPTIONS.push(`${String(h).padStart(2, "0")}:00`);
     if (h < 24) TIME_OPTIONS.push(`${String(h).padStart(2, "0")}:30`);
-}
-
-// ── DUMMY DATA (추후 삭제 예정) ────────────────────────────────────────────────
-const DUMMY_WORKERS = ["장석윤", "공유란", "박인애", "이영희", "최지수"];
-const DUMMY_SHIFT_TEMPLATES = [
-    { worker: "장석윤", dow: [0, 1, 2, 3, 4], startTime: "08:00", endTime: "16:00", memo: "" },
-    { worker: "공유란", dow: [1, 2, 3, 4, 5], startTime: "12:00", endTime: "21:00", memo: "" },
-    { worker: "박인애", dow: [0, 2, 4],        startTime: "07:00", endTime: "13:00", memo: "오전" },
-    { worker: "박인애", dow: [0, 2, 4],        startTime: "16:00", endTime: "20:00", memo: "저녁" },
-    { worker: "이영희", dow: [5, 6],            startTime: "09:00", endTime: "17:00", memo: "" },
-    { worker: "최지수", dow: [0, 1, 2],        startTime: "10:00", endTime: "19:00", memo: "" },
-];
-
-function buildDummyShifts(weekStart: Date): Shift[] {
-    const result: Shift[] = [];
-    let id = 1;
-    DUMMY_SHIFT_TEMPLATES.forEach(tmpl => {
-        tmpl.dow.forEach(d => {
-            result.push({
-                id: `dummy_${id++}`,
-                store: "DUMMY",
-                worker: tmpl.worker,
-                date: format(addDays(weekStart, d), "yyyy-MM-dd"),
-                startTime: tmpl.startTime,
-                endTime: tmpl.endTime,
-                memo: tmpl.memo,
-            });
-        });
-    });
-    return result;
 }
 
 // ── Time helpers ───────────────────────────────────────────────────────────────
@@ -191,7 +161,7 @@ export default function ScheduleTable({ storeId }: { storeId: string }) {
     const [mounted, setMounted] = useState(false);
     const [shifts, setShifts] = useState<Shift[]>([]);
     const [loading, setLoading] = useState(true);
-    const [workers, setWorkers] = useState<string[]>(DUMMY_WORKERS);
+    const [workers, setWorkers] = useState<string[]>([]);
     const [view, setView] = useState<"gantt" | "manage">("gantt");
     const [modal, setModal] = useState<{ shift: Partial<Shift> & { date: string; worker: string }; isNew: boolean } | null>(null);
     const [newWorkerName, setNewWorkerName] = useState("");
@@ -223,13 +193,9 @@ export default function ScheduleTable({ storeId }: { storeId: string }) {
             const q = query(collection(db, "schedules"), where("store", "==", storeName), where("date", ">=", startDate), where("date", "<=", endDate));
             const snap = await getDocs(q);
             const real = snap.docs.map(d => ({ id: d.id, ...d.data() } as Shift));
-            // 더미 데이터 병합 (추후 삭제 예정)
-            const dummy = buildDummyShifts(weekStart);
-            const dummyFiltered = dummy.filter(ds => !real.some(r => r.worker === ds.worker && r.date === ds.date && r.startTime === ds.startTime));
-            setShifts([...real, ...dummyFiltered]);
+            setShifts(real);
         } catch {
-            // Firestore composite index 미생성 시 더미 데이터만 표시
-            setShifts(buildDummyShifts(weekStart));
+            setShifts([]);
         } finally {
             setLoading(false);
         }
@@ -237,7 +203,7 @@ export default function ScheduleTable({ storeId }: { storeId: string }) {
 
     useEffect(() => { if (mounted) fetchShifts(); }, [currentDate, storeId, mounted]);
 
-    const getWorkerColor = (worker: string) => SHIFT_COLORS[workers.indexOf(worker) % SHIFT_COLORS.length] || "#6366f1";
+    const getWorkerColor = (worker: string) => SHIFT_COLORS[workers.indexOf(worker) % SHIFT_COLORS.length] || "#047857";
 
     const getShiftsFor = (worker: string, day: Date) => {
         const dateStr = format(day, "yyyy-MM-dd");
@@ -247,17 +213,14 @@ export default function ScheduleTable({ storeId }: { storeId: string }) {
     const handleSaveShift = async (s: Omit<Shift, "id">) => {
         if (modal?.isNew) {
             await addDoc(collection(db, "schedules"), { ...s, store: storeName, createdAt: serverTimestamp() });
-        } else if (modal?.shift.id && !modal.shift.id.startsWith("dummy_")) {
+        } else if (modal?.shift.id) {
             await updateDoc(doc(db, "schedules", modal.shift.id), { startTime: s.startTime, endTime: s.endTime, memo: s.memo });
-        } else {
-            // Was dummy - save as real
-            await addDoc(collection(db, "schedules"), { ...s, store: storeName, createdAt: serverTimestamp() });
         }
         fetchShifts();
     };
 
     const handleDeleteShift = async () => {
-        if (!modal?.shift.id || modal.shift.id.startsWith("dummy_")) { setModal(null); fetchShifts(); return; }
+        if (!modal?.shift.id) { setModal(null); fetchShifts(); return; }
         await deleteDoc(doc(db, "schedules", modal.shift.id));
         setModal(null);
         fetchShifts();
@@ -339,7 +302,6 @@ export default function ScheduleTable({ storeId }: { storeId: string }) {
                 <div className="flex items-center gap-2">
                     <Clock className="w-4 h-4 text-indigo-600" />
                     <h2 className="text-sm font-black text-slate-900">근무 스케줄</h2>
-                    <span className="text-[9px] font-bold text-indigo-500 bg-indigo-50 px-2 py-0.5 rounded-full">더미 데이터</span>
                 </div>
                 <div className="flex items-center gap-2">
                     {/* Week nav */}
@@ -401,6 +363,12 @@ export default function ScheduleTable({ storeId }: { storeId: string }) {
                     {/* Workers rows */}
                     {loading ? (
                         <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin text-indigo-400" /></div>
+                    ) : workers.length === 0 ? (
+                        <div className="flex flex-col items-center justify-center py-16 text-slate-300">
+                            <UserPlus className="w-10 h-10 mb-3" />
+                            <p className="text-sm font-black text-slate-400 mb-1">등록된 직원이 없습니다.</p>
+                            <p className="text-xs font-bold text-slate-300">직원 관리에서 직원을 추가하십시오.</p>
+                        </div>
                     ) : (
                         workers.map((worker, wi) => {
                             const color = getWorkerColor(worker);
@@ -443,7 +411,6 @@ export default function ScheduleTable({ storeId }: { storeId: string }) {
                                                 {dayShifts.map((shift, si) => {
                                                     const left = Math.max(0, timeToFrac(shift.startTime)) * 100;
                                                     const width = Math.max(0, (timeToFrac(shift.endTime) - timeToFrac(shift.startTime))) * 100;
-                                                    const isDummy = shift.id.startsWith("dummy_");
                                                     return (
                                                         <div
                                                             key={si}
@@ -452,7 +419,7 @@ export default function ScheduleTable({ storeId }: { storeId: string }) {
                                                                 left: `${left}%`,
                                                                 width: `${Math.max(width, 2)}%`,
                                                                 background: color,
-                                                                opacity: isDummy ? 0.75 : 1,
+                                                                opacity: 1,
                                                             }}
                                                             onClick={e => {
                                                                 e.stopPropagation();

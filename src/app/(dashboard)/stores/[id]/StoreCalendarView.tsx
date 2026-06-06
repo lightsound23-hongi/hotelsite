@@ -12,7 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { saveStoreDataSingle } from "@/lib/firebase/storeService";
 import { format, subDays } from "date-fns";
 import { ko } from "date-fns/locale";
-import { AlertCircle, TrendingUp, ShoppingCart, Tag, XCircle, Receipt, Wifi } from "lucide-react";
+import { AlertCircle, TrendingUp, ShoppingCart, Tag, XCircle, Receipt, Wifi, CreditCard, Banknote, FileText, Pencil } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface StoreCalendarViewProps {
@@ -40,6 +40,9 @@ const parseSafeDate = (date: any): Date | null => {
 const fmtMan = (n: number) => `₩${n.toLocaleString()}`;
 
 const fmtWon = (n: number) => `₩${n.toLocaleString()}원`;
+
+// 캘린더 셀용 — 1원 단위 그대로
+const fmtCellCompact = (n: number) => `₩${n.toLocaleString("ko-KR")}`;
 
 const HOLIDAYS_2026: Record<string, string> = {
     "2026-01-01": "신정", "2026-02-16": "설날", "2026-03-01": "삼일절",
@@ -77,11 +80,13 @@ export default function StoreCalendarView({ storeId, data, onDataUpdate }: Store
     const handleDateSelect = (date: Date | undefined) => {
         if (!date) return;
         setSelectedDate(date);
-        if (!isGukbap) {
-            const existing = getDateData(date);
-            setSalesAmount(existing ? existing.sales.toString() : "");
-            setIsDialogOpen(true);
-        }
+    };
+
+    const openEditDialog = () => {
+        if (!selectedDate || isGukbap) return;
+        const existing = getDateData(selectedDate);
+        setSalesAmount(existing ? existing.sales.toString() : "");
+        setIsDialogOpen(true);
     };
 
     const handleSave = async () => {
@@ -181,15 +186,19 @@ export default function StoreCalendarView({ storeId, data, onDataUpdate }: Store
                                                 </div>
 
                                                 {/* Sales badge */}
-                                                {daySales !== undefined && (
+                                                {daySales !== undefined && daySales > 0 && (
                                                     <div className="w-full mt-auto">
                                                         <div className={cn(
-                                                            "text-white text-[10px] font-black py-1 px-1 rounded-md text-center shadow-sm",
-                                                            isToday ? "bg-indigo-600" : "bg-slate-700"
+                                                            "text-[10px] font-black py-1 px-1 rounded-md text-center shadow-sm",
+                                                            isToday
+                                                                ? "bg-indigo-600 text-white"
+                                                                : isSelected
+                                                                    ? "bg-slate-700 text-white"
+                                                                    : "bg-indigo-50 text-indigo-700 border border-indigo-100"
                                                         )}>
-                                                            {fmtMan(daySales)}
+                                                            {fmtCellCompact(daySales)}
                                                         </div>
-                                                        {isGukbap && dayData?.details?.orderCount && (
+                                                        {dayData?.details?.orderCount && (
                                                             <div className="text-[8px] text-center text-slate-400 font-bold mt-0.5">
                                                                 {dayData.details.orderCount}건
                                                             </div>
@@ -259,9 +268,93 @@ export default function StoreCalendarView({ storeId, data, onDataUpdate }: Store
                                         </div>
                                     </div>
                                 ) : (
-                                    <div className="bg-indigo-600 rounded-xl p-4 text-white">
-                                        <p className="text-[10px] font-black uppercase tracking-widest text-indigo-200 mb-1">매출액</p>
-                                        <p className="text-2xl font-black">{fmtWon(selectedDayData.sales)}</p>
+                                    <div className="space-y-3">
+                                        {/* Main sales card */}
+                                        <div className="bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 rounded-xl p-4 text-white">
+                                            <div className="flex items-center justify-between mb-1">
+                                                <p className="text-[10px] font-black uppercase tracking-widest text-indigo-100">일 매출</p>
+                                                <button
+                                                    onClick={openEditDialog}
+                                                    className="text-[10px] font-black text-white/80 hover:text-white bg-white/10 hover:bg-white/20 px-2 py-1 rounded-md flex items-center gap-1 transition-colors"
+                                                >
+                                                    <Pencil className="w-3 h-3" /> 수정
+                                                </button>
+                                            </div>
+                                            <p className="text-2xl font-black tabular-nums">{fmtWon(selectedDayData.sales)}</p>
+                                        </div>
+
+                                        {/* Detail grid */}
+                                        <div className="grid grid-cols-2 gap-2">
+                                            <div className="bg-slate-50 rounded-xl p-3 flex items-start gap-2">
+                                                <ShoppingCart className="w-3.5 h-3.5 mt-0.5 shrink-0 text-emerald-600" />
+                                                <div>
+                                                    <p className="text-[9px] font-black text-slate-400 uppercase tracking-wider">주문 건수</p>
+                                                    <p className="text-xs font-black mt-0.5 text-emerald-600 tabular-nums">
+                                                        {selectedDayData.details?.orderCount > 0 ? `${selectedDayData.details.orderCount}건` : "-"}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div className="bg-slate-50 rounded-xl p-3 flex items-start gap-2">
+                                                <XCircle className="w-3.5 h-3.5 mt-0.5 shrink-0 text-rose-500" />
+                                                <div>
+                                                    <p className="text-[9px] font-black text-slate-400 uppercase tracking-wider">취소 건수</p>
+                                                    <p className="text-xs font-black mt-0.5 text-rose-500 tabular-nums">
+                                                        {selectedDayData.details?.cancelCount > 0 ? `${selectedDayData.details.cancelCount}건` : "-"}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div className="bg-slate-50 rounded-xl p-3 flex items-start gap-2">
+                                                <XCircle className="w-3.5 h-3.5 mt-0.5 shrink-0 text-rose-500" />
+                                                <div>
+                                                    <p className="text-[9px] font-black text-slate-400 uppercase tracking-wider">취소액</p>
+                                                    <p className="text-xs font-black mt-0.5 text-rose-500 tabular-nums">
+                                                        {selectedDayData.details?.cancelAmount > 0 ? `-${fmtWon(selectedDayData.details.cancelAmount)}` : "-"}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div className="bg-slate-50 rounded-xl p-3 flex items-start gap-2">
+                                                <Receipt className="w-3.5 h-3.5 mt-0.5 shrink-0 text-indigo-600" />
+                                                <div>
+                                                    <p className="text-[9px] font-black text-slate-400 uppercase tracking-wider">거래 건수</p>
+                                                    <p className="text-xs font-black mt-0.5 text-indigo-600 tabular-nums">
+                                                        {selectedDayData.details?.transactions > 0 ? `${selectedDayData.details.transactions}건` : "-"}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* Payment breakdown (optional) */}
+                                        {(selectedDayData.details?.cardAmount > 0 || selectedDayData.details?.cashAmount > 0 || selectedDayData.details?.checkAmount > 0) && (
+                                            <div className="grid grid-cols-3 gap-2 pt-1">
+                                                <div className="bg-indigo-50 rounded-xl p-3 flex items-start gap-2">
+                                                    <CreditCard className="w-3.5 h-3.5 mt-0.5 shrink-0 text-indigo-600" />
+                                                    <div>
+                                                        <p className="text-[9px] font-black text-slate-400 uppercase tracking-wider">카드</p>
+                                                        <p className="text-[11px] font-black mt-0.5 text-indigo-600 tabular-nums">
+                                                            {selectedDayData.details?.cardAmount > 0 ? `₩${selectedDayData.details.cardAmount.toLocaleString()}` : "-"}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <div className="bg-emerald-50 rounded-xl p-3 flex items-start gap-2">
+                                                    <Banknote className="w-3.5 h-3.5 mt-0.5 shrink-0 text-emerald-600" />
+                                                    <div>
+                                                        <p className="text-[9px] font-black text-slate-400 uppercase tracking-wider">현금</p>
+                                                        <p className="text-[11px] font-black mt-0.5 text-emerald-600 tabular-nums">
+                                                            {selectedDayData.details?.cashAmount > 0 ? `₩${selectedDayData.details.cashAmount.toLocaleString()}` : "-"}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <div className="bg-amber-50 rounded-xl p-3 flex items-start gap-2">
+                                                    <FileText className="w-3.5 h-3.5 mt-0.5 shrink-0 text-amber-600" />
+                                                    <div>
+                                                        <p className="text-[9px] font-black text-slate-400 uppercase tracking-wider">수표</p>
+                                                        <p className="text-[11px] font-black mt-0.5 text-amber-600 tabular-nums">
+                                                            {selectedDayData.details?.checkAmount > 0 ? `₩${selectedDayData.details.checkAmount.toLocaleString()}` : "-"}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        )}
                                     </div>
                                 )
                             ) : (
@@ -269,6 +362,14 @@ export default function StoreCalendarView({ storeId, data, onDataUpdate }: Store
                                     <AlertCircle className="w-10 h-10 mb-2" />
                                     <p className="text-xs font-bold">데이터 없음</p>
                                     {selectedDate && <p className="text-[10px] mt-1 text-slate-300">{format(selectedDate, "M월 d일", { locale: ko })}</p>}
+                                    {!isGukbap && selectedDate && (
+                                        <button
+                                            onClick={openEditDialog}
+                                            className="mt-3 text-[10px] font-black text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg flex items-center gap-1 transition-colors"
+                                        >
+                                            <Pencil className="w-3 h-3" /> 매출 입력
+                                        </button>
+                                    )}
                                 </div>
                             )}
                         </CardContent>

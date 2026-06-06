@@ -200,8 +200,8 @@ export function HotelTrendCard({
                                 <AreaChart data={chartData}>
                                     <defs>
                                         <linearGradient id={`grad-${name.replace(/\s+/g, '')}`} x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="5%" stopColor="#6366f1" stopOpacity={0.3}/>
-                                            <stop offset="95%" stopColor="#6366f1" stopOpacity={0}/>
+                                            <stop offset="5%" stopColor="#047857" stopOpacity={0.3}/>
+                                            <stop offset="95%" stopColor="#047857" stopOpacity={0}/>
                                         </linearGradient>
                                     </defs>
                                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
@@ -234,7 +234,7 @@ export function HotelTrendCard({
                                     <Area 
                                         type="monotone" 
                                         dataKey="price" 
-                                        stroke="#6366f1" 
+                                        stroke="#047857" 
                                         strokeWidth={2.5}
                                         fillOpacity={1} 
                                         fill={`url(#grad-${name.replace(/\s+/g, '')})`}

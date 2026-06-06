@@ -30,6 +30,7 @@ import {
     Area
 } from 'recharts';
 import { cn } from '@/lib/utils';
+import SemPlusQuickSync from './SemPlusQuickSync';
 
 const STORES = [
     { 
@@ -130,7 +131,8 @@ export default function StoresIndexPage() {
                         실시간 지점별 운영 상태 및 매출 데이터를 통합 관리합니다.
                     </p>
                 </div>
-                <div className="flex gap-4">
+                <div className="flex gap-3 items-center">
+                    <SemPlusQuickSync />
                     <button className="px-6 py-3 bg-slate-900 text-white rounded-2xl font-black text-xs hover:bg-slate-800 transition-all flex items-center gap-2 uppercase">
                         <Activity className="w-4 h-4" /> 통합 분석 리포트
                     </button>
@@ -247,11 +249,11 @@ export default function StoresIndexPage() {
                                     <div className="grid grid-cols-2 gap-4">
                                         <div className="space-y-1">
                                             <p className="text-[9px] font-black text-slate-400 uppercase">현재 매출액</p>
-                                            <p className="text-xl font-black text-slate-900">{(store.currentRevenue / 10000).toLocaleString()}만원</p>
+                                            <p className="text-xl font-black text-slate-900">₩{store.currentRevenue.toLocaleString("ko-KR")}</p>
                                         </div>
                                         <div className="space-y-1">
                                             <p className="text-[9px] font-black text-indigo-500 uppercase">예상 월간 매출</p>
-                                            <p className="text-xl font-black text-indigo-600">{(projectedRevenue / 10000).toLocaleString()}만원</p>
+                                            <p className="text-xl font-black text-indigo-600">₩{Math.round(projectedRevenue).toLocaleString("ko-KR")}</p>
                                         </div>
                                     </div>
 
@@ -281,7 +283,7 @@ export default function StoresIndexPage() {
                                     <div className="pt-4 border-t border-slate-50 flex items-center gap-4">
                                         <div className="flex items-center gap-2">
                                             <Target className="w-4 h-4 text-rose-500" />
-                                            <span className="text-[10px] font-black text-slate-400 uppercase">목표: {(store.goalRevenue / 10000).toLocaleString()}만원</span>
+                                            <span className="text-[10px] font-black text-slate-400 uppercase">목표: ₩{store.goalRevenue.toLocaleString("ko-KR")}</span>
                                         </div>
                                         <div className="flex items-center gap-2">
                                             <Zap className="w-4 h-4 text-amber-500" />
@@ -296,8 +298,8 @@ export default function StoresIndexPage() {
                                         <AreaChart data={store.trend}>
                                             <defs>
                                                 <linearGradient id={`grad-${store.id}`} x1="0" y1="0" x2="0" y2="1">
-                                                    <stop offset="5%" stopColor={store.id === 'hotel' ? '#4f46e5' : store.id === 'kukbab' ? '#059669' : store.id === 'lounge6' ? '#e11d48' : '#d97706'} stopOpacity={0.3}/>
-                                                    <stop offset="95%" stopColor={store.id === 'hotel' ? '#4f46e5' : store.id === 'kukbab' ? '#059669' : store.id === 'lounge6' ? '#e11d48' : '#d97706'} stopOpacity={0}/>
+                                                    <stop offset="5%" stopColor={store.id === 'hotel' ? '#065f46' : store.id === 'kukbab' ? '#059669' : store.id === 'lounge6' ? '#e11d48' : '#d97706'} stopOpacity={0.3}/>
+                                                    <stop offset="95%" stopColor={store.id === 'hotel' ? '#065f46' : store.id === 'kukbab' ? '#059669' : store.id === 'lounge6' ? '#e11d48' : '#d97706'} stopOpacity={0}/>
                                                 </linearGradient>
                                             </defs>
                                             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
@@ -305,12 +307,12 @@ export default function StoresIndexPage() {
                                             <YAxis hide domain={['dataMin - 500000', 'dataMax + 500000']} />
                                             <Tooltip 
                                                 contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)', fontSize: '10px', fontWeight: 'bold' }}
-                                                formatter={(val: any) => [`${(Number(val) / 10000).toLocaleString()}만원`, '매출']}
+                                                formatter={(val: any) => [`₩${Number(val).toLocaleString("ko-KR")}`, '매출']}
                                             />
                                             <Area 
                                                 type="monotone" 
                                                 dataKey="revenue" 
-                                                stroke={store.id === 'hotel' ? '#4f46e5' : store.id === 'kukbab' ? '#059669' : store.id === 'lounge6' ? '#e11d48' : '#d97706'} 
+                                                stroke={store.id === 'hotel' ? '#065f46' : store.id === 'kukbab' ? '#059669' : store.id === 'lounge6' ? '#e11d48' : '#d97706'} 
                                                 strokeWidth={3}
                                                 fillOpacity={1} 
                                                 fill={`url(#grad-${store.id})`} 

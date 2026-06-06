@@ -247,7 +247,7 @@ export function PriceHistoryChart({ userId, data: propData, baselinePrice: propB
         );
     }
 
-    const COLORS = ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
+    const COLORS = ['#047857', '#10b981', '#f59e0b', '#ef4444', '#44403c', '#ec4899'];
 
     return (
         <div className="space-y-6">

@@ -18,16 +18,14 @@ interface Props {
 }
 
 const STORES = [
-    { id: "hotel", name: "호텔 운영", color: "#4f46e5" },
+    { id: "hotel", name: "호텔 운영", color: "#065f46" },
     { id: "gukbap", name: "조식당", color: "#f43f5e" },
     { id: "lounge6", name: "더 테라스", color: "#f59e0b" },
     { id: "loungeb1", name: "벙커 라운지", color: "#10b981" },
 ];
 
 function fmt(n: number) {
-    if (n >= 100000000) return `${(n / 100000000).toFixed(1)}억`;
-    if (n >= 10000) return `${Math.round(n / 10000)}만`;
-    return n.toLocaleString();
+    return n.toLocaleString("ko-KR");
 }
 
 type InsightType = "success" | "warning" | "info";

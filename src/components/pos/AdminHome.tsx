@@ -254,8 +254,8 @@ export default function AdminHome() {
                             <svg width="100%" height="100%" viewBox={`0 0 ${chartWidth} ${chartHeight}`} preserveAspectRatio="none">
                                 <defs>
                                     <linearGradient id="lineGradient" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stopColor="#6366f1" stopOpacity="0.1" />
-                                        <stop offset="100%" stopColor="#6366f1" stopOpacity="0" />
+                                        <stop offset="0%" stopColor="#047857" stopOpacity="0.1" />
+                                        <stop offset="100%" stopColor="#047857" stopOpacity="0" />
                                     </linearGradient>
                                 </defs>
                                 <path
@@ -265,7 +265,7 @@ export default function AdminHome() {
                                 <path
                                     d={`M ${points}`}
                                     fill="none"
-                                    stroke="#6366f1"
+                                    stroke="#047857"
                                     strokeWidth="4"
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
@@ -275,9 +275,9 @@ export default function AdminHome() {
                                     const y = (chartHeight - paddingY) - (w.amount / maxTrend) * (chartHeight - paddingY * 2);
                                     return (
                                         <g key={i}>
-                                            <circle cx={x} cy={y} r="5" fill="white" stroke="#4f46e5" strokeWidth="3" />
+                                            <circle cx={x} cy={y} r="5" fill="white" stroke="#065f46" strokeWidth="3" />
                                             <text x={x} y={y - 12} textAnchor="middle" className="fill-indigo-600 text-[10px] font-black">
-                                                {w.amount >= 10000 ? `${(w.amount/10000).toFixed(0)}만` : w.amount.toLocaleString()}
+                                                {w.amount.toLocaleString("ko-KR")}
                                             </text>
                                         </g>
                                     );
@@ -316,7 +316,7 @@ export default function AdminHome() {
                                     <p className="text-[9px] font-bold text-slate-400">{item.count}건</p>
                                 </div>
                                 <div className="text-right shrink-0">
-                                    <p className="text-[11px] font-black text-slate-900 tabular-nums">₩{(item.revenue/10000).toFixed(1)}만</p>
+                                    <p className="text-[11px] font-black text-slate-900 tabular-nums">₩{Math.round(item.revenue).toLocaleString("ko-KR")}</p>
                                 </div>
                             </div>
                         ))}
@@ -342,7 +342,7 @@ export default function AdminHome() {
                                     <p className="text-[9px] font-bold text-slate-400">{item.count}건</p>
                                 </div>
                                 <div className="text-right shrink-0">
-                                    <p className="text-[11px] font-black text-indigo-600 tabular-nums">₩{(item.revenue/10000).toFixed(1)}만</p>
+                                    <p className="text-[11px] font-black text-indigo-600 tabular-nums">₩{Math.round(item.revenue).toLocaleString("ko-KR")}</p>
                                 </div>
                             </div>
                         ))}

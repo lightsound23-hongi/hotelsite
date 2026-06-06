@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harmony PMS Sync</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="header-icon">
+      <img src="../icons/icon48.svg" alt="icon" width="26" height="26" />
+    </div>
+    <div class="header-text">
+      <h1 class="title">HARMONY PMS SYNC</h1>
+      <span class="subtitle">Jeonju Tourist Hotel &nbsp;·&nbsp; v<span id="version">1.5.10</span></span>
+    </div>
+    <div class="status-dot" id="statusDot"></div>
+  </header>
+
+  <!-- ── Main Panel ── -->
+  <section class="panel" id="mainPanel">
+
+    <!-- Sync Status -->
+    <div class="status-grid">
+      <div class="status-row">
+        <span class="status-label">STATUS</span>
+        <span class="status-value" id="syncState">Idle</span>
+      </div>
+      <div class="status-row">
+        <span class="status-label">LAST SYNC</span>
+        <span class="status-value" id="lastSyncTime">Never</span>
+      </div>
+      <div class="status-row">
+        <span class="status-label">DATE</span>
+        <span class="status-value" id="lastSyncDate">—</span>
+      </div>
+      <div class="status-row">
+        <span class="status-label">RECORDS</span>
+        <span class="status-value" id="recordCount">—</span>
+      </div>
+      <div class="status-row">
+        <span class="status-label">ROOM TOTAL</span>
+        <span class="status-value highlight" id="totalRoomSales">—</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Sync Button -->
+    <button class="btn btn-sync" id="syncBtn">
+      <span class="btn-icon" id="syncIcon">↻</span>
+      <span id="syncBtnText">MANUAL SYNC NOW</span>
+    </button>
+
+    <!-- PMS Link -->
+    <a class="pms-link"
+      href="https://pms.harmonyhotel.kr/kor/fo/report/RptDateReveChekListFrm.do"
+      target="_blank">
+      Open PMS Report Page ↗
+    </a>
+
+    <div class="divider"></div>
+
+    <!-- Range Sync -->
+    <div class="range-label">BACKFILL / RANGE SYNC</div>
+    <div class="quick-row">
+      <button class="quick-btn" id="qThisMonth">이번달</button>
+      <button class="quick-btn" id="qLastMonth">지난달</button>
+      <button class="quick-btn" id="qThisYear">올해 전체</button>
+    </div>
+    <div class="range-row">
+      <input type="date" id="rangeStart" class="date-input" />
+      <span class="range-sep">—</span>
+      <input type="date" id="rangeEnd" class="date-input" />
+    </div>
+    <button class="btn btn-range" id="rangeBtn" disabled>
+      <span class="btn-icon" id="rangeIcon">↻</span>
+      <span id="rangeBtnText">SYNC RANGE</span>
+    </button>
+    <div class="progress-bar-wrap" id="progressWrap" style="display:none">
+      <div class="progress-bar" id="progressBar"></div>
+      <span class="progress-text" id="progressText">0 / 0</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Booking.com 재고 조회 -->
+    <div class="range-label">BOOKING.COM 재고 조회 (오늘 포함 180일)</div>
+    <button class="btn btn-range" id="bookingBtn">
+      <span class="btn-icon" id="bookingIcon">⌕</span>
+      <span id="bookingBtnText">부킹닷컴 재고 조회</span>
+    </button>
+    <a class="pms-link" href="https://admin.booking.com/" target="_blank">
+      Open Booking.com Extranet ↗
+    </a>
+
+    <div class="divider"></div>
+
+    <!-- SemPlus POS 매출 동기화 -->
+    <div class="range-label">SEMPLUS POS 매출 동기화</div>
+    <div class="quick-row">
+      <button class="quick-btn" id="semQYesterday">어제</button>
+      <button class="quick-btn" id="semQThisMonth">이번달</button>
+      <button class="quick-btn" id="semQLastMonth">지난달</button>
+    </div>
+    <div class="range-row">
+      <input type="date" id="semStart" class="date-input" />
+      <span class="range-sep">—</span>
+      <input type="date" id="semEnd" class="date-input" />
+    </div>
+    <button class="btn btn-range" id="semBtn">
+      <span class="btn-icon" id="semIcon">↻</span>
+      <span id="semBtnText">SemPlus 매출 동기화</span>
+    </button>
+    <a class="pms-link" href="https://semplus.kisvan.co.kr/" target="_blank">
+      Open SemPlus ↗
+    </a>
+
+    <div class="divider"></div>
+
+    <!-- Log -->
+    <div class="log-label">SYNC LOG</div>
+    <div class="log-box" id="logBox">
+      <div class="log-line log-muted">Extension loaded. Ready.</div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    Next auto-sync: 03:00 KST &nbsp;·&nbsp; <span id="nextAlarm">Calculating...</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

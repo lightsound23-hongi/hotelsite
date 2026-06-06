@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="bg128" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#050810"/>
+    </radialGradient>
+    <radialGradient id="glow128" cx="50%" cy="70%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glowF128" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="clip128">
+      <rect width="128" height="128" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="128" height="128" rx="24" fill="url(#bg128)"/>
+
+  <!-- Scan-line grid texture -->
+  <g clip-path="url(#clip128)" opacity="0.055" stroke="#a5b4fc" stroke-width="0.5">
+    <line x1="0" y1="16"  x2="128" y2="16"/>
+    <line x1="0" y1="32"  x2="128" y2="32"/>
+    <line x1="0" y1="48"  x2="128" y2="48"/>
+    <line x1="0" y1="64"  x2="128" y2="64"/>
+    <line x1="0" y1="80"  x2="128" y2="80"/>
+    <line x1="0" y1="96"  x2="128" y2="96"/>
+    <line x1="0" y1="112" x2="128" y2="112"/>
+  </g>
+
+  <!-- Ambient glow behind building -->
+  <ellipse cx="64" cy="82" rx="35" ry="18" fill="url(#glow128)"/>
+
+  <!-- Left Wing -->
+  <rect x="18" y="62" width="28" height="32" rx="2" fill="#312e81"/>
+  <rect x="23" y="68" width="5"  height="4"  rx="1" fill="#6366f1" opacity="0.55"/>
+  <rect x="32" y="68" width="5"  height="4"  rx="1" fill="#6366f1" opacity="0.55"/>
+  <rect x="23" y="78" width="5"  height="4"  rx="1" fill="#818cf8" opacity="0.8"/>
+  <rect x="32" y="78" width="5"  height="4"  rx="1" fill="#818cf8" opacity="0.8"/>
+
+  <!-- Right Wing -->
+  <rect x="82" y="62" width="28" height="32" rx="2" fill="#312e81"/>
+  <rect x="87" y="68" width="5"  height="4"  rx="1" fill="#6366f1" opacity="0.55"/>
+  <rect x="96" y="68" width="5"  height="4"  rx="1" fill="#6366f1" opacity="0.55"/>
+  <rect x="87" y="78" width="5"  height="4"  rx="1" fill="#818cf8" opacity="0.8"/>
+  <rect x="96" y="78" width="5"  height="4"  rx="1" fill="#818cf8" opacity="0.8"/>
+
+  <!-- Main Tower -->
+  <rect x="48" y="42" width="32" height="52" rx="2" fill="#3730a3"/>
+  <!-- Tower windows row 1 -->
+  <rect x="54" y="50" width="7" height="5" rx="1" fill="#6366f1" opacity="0.65"/>
+  <rect x="67" y="50" width="7" height="5" rx="1" fill="#6366f1" opacity="0.65"/>
+  <!-- Tower windows row 2 (bright — active rooms) -->
+  <rect x="54" y="62" width="7" height="5" rx="1" fill="#a5b4fc" opacity="0.95"/>
+  <rect x="67" y="62" width="7" height="5" rx="1" fill="#a5b4fc" opacity="0.95"/>
+  <!-- Tower windows row 3 -->
+  <rect x="54" y="74" width="7" height="5" rx="1" fill="#6366f1" opacity="0.45"/>
+  <rect x="67" y="74" width="7" height="5" rx="1" fill="#6366f1" opacity="0.45"/>
+  <!-- Entrance -->
+  <rect x="58" y="83" width="12" height="11" rx="1" fill="#0a0e1a"/>
+  <line x1="64" y1="83" x2="64" y2="94" stroke="#312e81" stroke-width="1"/>
+
+  <!-- Ground line -->
+  <line x1="14" y1="94" x2="114" y2="94" stroke="#4338ca" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Sync Arrows (top-right, glowing) -->
+  <g filter="url(#glowF128)" transform="translate(80, 14)">
+    <!-- Outer arc CW -->
+    <path d="M 24 9 A 15 15 0 1 1 7 25" fill="none" stroke="#6366f1" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- CW arrowhead -->
+    <polygon points="6,17 6,29 18,25" fill="#6366f1"/>
+    <!-- Inner arc CCW -->
+    <path d="M 8 29 A 9 9 0 1 0 24 13" fill="none" stroke="#a5b4fc" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- CCW arrowhead -->
+    <polygon points="25,21 25,9 13,13" fill="#a5b4fc"/>
+  </g>
+</svg>

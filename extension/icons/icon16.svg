@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="16" height="16">
+  <defs>
+    <radialGradient id="bg16" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#050810"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#bg16)"/>
+  <!-- Simplified building for small size -->
+  <rect x="18" y="62" width="28" height="32" rx="2" fill="#312e81"/>
+  <rect x="82" y="62" width="28" height="32" rx="2" fill="#312e81"/>
+  <rect x="48" y="42" width="32" height="52" rx="2" fill="#3730a3"/>
+  <rect x="54" y="62" width="7" height="5" rx="1" fill="#a5b4fc" opacity="0.95"/>
+  <rect x="67" y="62" width="7" height="5" rx="1" fill="#a5b4fc" opacity="0.95"/>
+  <rect x="58" y="83" width="12" height="11" rx="1" fill="#0a0e1a"/>
+  <line x1="14" y1="94" x2="114" y2="94" stroke="#4338ca" stroke-width="2" opacity="0.5"/>
+  <!-- Sync dot indicator top-right -->
+  <circle cx="100" cy="28" r="10" fill="#6366f1" opacity="0.9"/>
+  <path d="M 107 23 A 8 8 0 1 1 94 30" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="93,24 93,33 101,30" fill="#fff"/>
+</svg>

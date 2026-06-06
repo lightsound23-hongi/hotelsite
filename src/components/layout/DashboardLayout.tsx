@@ -45,6 +45,7 @@ import { cn } from '@/lib/utils';
 import MessengerPopover from "../dashboard/MessengerPopover";
 import { ProfilePopover } from "../dashboard/ProfilePopover";
 import FloatingChat from "../dashboard/FloatingChat";
+import SyncStatusBadge from "../dashboard/SyncStatusBadge";
 import { format } from 'date-fns';
 import { ko } from 'date-fns/locale';
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -361,7 +362,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     <div className="flex flex-col">
                         <span className="text-xs font-medium text-slate-400">시스템 버전</span>
                         <span className="text-sm font-bold bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
-                          V1.14.0
+                          V1.18.23
                         </span>
                     </div>
                     <div className="text-right">
@@ -422,8 +423,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                         )}
                     </div>
 
-                    {/* RIGHT — 종(업무기록표) + 프로필 */}
+                    {/* RIGHT — 동기화 배지 + 종(업무기록표) + 프로필 */}
                     <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+                        <SyncStatusBadge />
+                        <div className="w-px h-6 bg-slate-200 mx-1 hidden md:block" />
                         {/* 업무기록표 Bell */}
                         <Popover>
                             <PopoverTrigger className={cn(
@@ -517,7 +520,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                                     <div className="flex items-center gap-1.5 overflow-hidden">
                                         <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                                         <span className="text-[10px] font-black text-indigo-400/80 tracking-tighter">
-                                        V1.14.0
+                                        V1.18.23
                                     </span>
                                     </div>
                                     <p className="text-[9px] font-bold text-slate-400/60 mt-1">Last Sync: {format(new Date(), "MM.dd HH:mm")}</p>

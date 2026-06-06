@@ -637,6 +637,109 @@ exports.dailyBunkerPosSync = onSchedule({
 });
 
 /**
+ * Scheduled: Daily sync health check (04:00 KST).
+ * Reads sync_status/latest (PMS) + sync_status/semplus (POS) and writes a record
+ * to sync_alerts/{YYYY-MM-DD} when either is missing or older than 24h.
+ * Informational only — actual syncing happens via the Chrome extension at 03:00 KST.
+ *
+ * Deploy:
+ *   firebase deploy --only functions:dailySyncHealthCheck
+ */
+exports.dailySyncHealthCheck = onSchedule({
+    schedule: '0 4 * * *',
+    timeZone: 'Asia/Seoul',
+    memory: '256MiB',
+    timeoutSeconds: 60,
+    region: 'asia-northeast3',
+}, async (event) => {
+    console.log('[SyncHealth] Running at 04:00 KST...');
+
+    const now = Date.now();
+    const STALE_MS = 24 * 60 * 60 * 1000; // 24h
+
+    const todayStr = (() => {
+        // KST date
+        const d = new Date(now + 9 * 60 * 60 * 1000);
+        return d.toISOString().split('T')[0];
+    })();
+
+    const issues = [];
+
+    const evaluate = async (docId, label) => {
+        const snap = await db.collection('sync_status').doc(docId).get();
+        if (!snap.exists) {
+            issues.push({ source: label, severity: 'missing', message: `sync_status/${docId} doc does not exist` });
+            return;
+        }
+        const data = snap.data() || {};
+        const syncedAt = data.syncedAt;
+        const state = data.state;
+        const ts = syncedAt ? new Date(syncedAt).getTime() : NaN;
+
+        if (state === 'error' || state === 'login_required') {
+            issues.push({
+                source: label,
+                severity: 'error',
+                state,
+                error: data.error || null,
+                syncedAt: syncedAt || null,
+                message: `${label} sync state is ${state}`,
+            });
+            return;
+        }
+
+        if (!syncedAt || Number.isNaN(ts)) {
+            issues.push({
+                source: label,
+                severity: 'missing_timestamp',
+                state: state || null,
+                message: `${label} sync_status missing syncedAt`,
+            });
+            return;
+        }
+
+        const ageMs = now - ts;
+        if (ageMs > STALE_MS) {
+            issues.push({
+                source: label,
+                severity: 'stale',
+                state: state || null,
+                syncedAt,
+                ageHours: Math.round(ageMs / (60 * 60 * 1000)),
+                message: `${label} sync is ${Math.round(ageMs / (60 * 60 * 1000))}h old (expected < 24h)`,
+            });
+        }
+    };
+
+    try {
+        await evaluate('latest', 'PMS');
+        await evaluate('semplus', 'POS');
+    } catch (err) {
+        console.error('[SyncHealth] Read error:', err);
+        issues.push({ source: 'system', severity: 'read_error', message: err.message });
+    }
+
+    if (issues.length === 0) {
+        console.log('[SyncHealth] OK — no issues.');
+        // Optional: write a healthy doc so we have a heartbeat trail
+        await db.collection('sync_alerts').doc(todayStr).set({
+            checkedAt: admin.firestore.FieldValue.serverTimestamp(),
+            healthy: true,
+            issues: [],
+        }, { merge: true });
+        return;
+    }
+
+    console.warn(`[SyncHealth] ${issues.length} issue(s) detected:`, issues);
+    await db.collection('sync_alerts').doc(todayStr).set({
+        checkedAt: admin.firestore.FieldValue.serverTimestamp(),
+        healthy: false,
+        issues,
+    }, { merge: true });
+});
+
+
+/**
  * Admin: Create a new user account (Only for Master)
  */
 exports.adminCreateUser = onRequest({

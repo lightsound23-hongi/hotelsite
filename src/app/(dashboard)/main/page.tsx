@@ -55,17 +55,30 @@ import { cn } from "@/lib/utils";
 import { db } from "@/lib/firebase/config";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { collection, query, where, onSnapshot, Timestamp, orderBy, limit, addDoc, serverTimestamp } from "firebase/firestore";
-import { format, subDays, startOfMonth, endOfMonth, isSameDay, eachDayOfInterval, startOfDay, endOfDay, isAfter, differenceInDays, parseISO, getDay } from "date-fns";
+import { format, subDays, subMonths, startOfMonth, endOfMonth, isSameDay, eachDayOfInterval, startOfDay, endOfDay, isAfter, differenceInDays, parseISO, getDay } from "date-fns";
 import { OFFICIAL_ROOM_PRICES } from "@/lib/hotelPriceData";
 import { DateRange } from "react-day-picker";
 import { DateRangePicker } from "@/components/dashboard/DateRangePicker";
-import UploadControl from "@/components/excel/UploadControl";
 import { getRecentMemos, addMemo, Memo } from "@/lib/firebase/memoService";
+import { getPmsMonthSalesAccrual as getPmsMonthSales, getPmsDateRangeSalesAccrual as getPmsDateRangeSales } from "@/lib/firebase/pmsService";
 import WeatherWidget from "@/components/dashboard/WeatherWidget";
 import WeeklyAIReport from "@/components/dashboard/WeeklyAIReport";
 
+// stores 컬렉션의 date 필드는 셈플러스(string)/POS(Timestamp)가 섞여 있어 안전 파싱 필요
+function parseStoreDate(v: any): Date {
+    if (!v) return new Date();
+    if (v instanceof Timestamp) return v.toDate();
+    if (typeof v?.toDate === "function") return v.toDate();
+    if (typeof v === "object" && typeof v.seconds === "number") return new Date(v.seconds * 1000);
+    if (typeof v === "string") {
+        const parsed = new Date(v);
+        return isNaN(parsed.getTime()) ? new Date() : parsed;
+    }
+    return new Date();
+}
+
 // ==========================================
-// V1.14.0 PRODUCTION BUILD
+// V1.18.23 PRODUCTION BUILD
 // ==========================================
 
 const UPCOMING_EVENTS = [
@@ -95,7 +108,7 @@ const EVENT_TYPE_STYLE: Record<string, { bg: string; text: string }> = {
 
 
 const STORES = [
-    { id: 'hotel', name: '호텔 운영', color: '#4f46e5', icon: Building2, bg: 'bg-blue-50' },
+    { id: 'hotel', name: '호텔 운영', color: '#065f46', icon: Building2, bg: 'bg-blue-50' },
     { id: 'gukbap', name: '조식당', color: '#f43f5e', icon: Utensils, bg: 'bg-rose-50' },
     { id: 'lounge6', name: '더 테라스', color: '#f59e0b', icon: Coffee, bg: 'bg-amber-50' },
     { id: 'loungeb1', name: '벙커 라운지', color: '#10b981', icon: Moon, bg: 'bg-emerald-50' },
@@ -177,7 +190,7 @@ const DistributionPieLocal = ({ data }: { data: any[] }) => {
                     </Pie>
                     <Tooltip
                         contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-                        formatter={(val: any) => [`₩${(val / 10000).toLocaleString()} (만)`, "매출"]}
+                        formatter={(val: any) => [`₩${Number(val).toLocaleString("ko-KR")}`, "매출"]}
                     />
                 </PieChart>
             </ResponsiveContainer>
@@ -211,6 +224,42 @@ export default function MainDashboard() {
     const [isSavingNote, setIsSavingNote] = useState(false);
     const [posSales, setPosSales] = useState<any[]>([]);
     const [storeData, setStoreData] = useState<any[]>([]);
+    const [hotelDaily, setHotelDaily] = useState<any[]>([]);
+    const [hotelLastMonthTotal, setHotelLastMonthTotal] = useState<number>(0);
+
+    // 전월 호텔 매출 합 (PMS는 stores 컬렉션에 안 들어가므로 별도)
+    useEffect(() => {
+        const ym = format(subMonths(new Date(), 1), "yyyy-MM");
+        getPmsMonthSales(ym)
+            .then(rows => setHotelLastMonthTotal(rows.reduce((acc, r) => acc + (r.summary?.totalRoomSales || 0), 0)))
+            .catch(err => {
+                console.error("[main] PMS last month fetch error:", err);
+                setHotelLastMonthTotal(0);
+            });
+    }, []);
+
+    // 호텔 일별 매출 (전월~이번달) — PMS는 stores 컬렉션에 없음
+    useEffect(() => {
+        const startStr = format(startOfMonth(subMonths(new Date(), 1)), "yyyy-MM-dd");
+        const endStr = format(endOfMonth(new Date()), "yyyy-MM-dd");
+        getPmsDateRangeSales(startStr, endStr)
+            .then(rows => {
+                const daily = rows.map(r => ({
+                    id: `hotel_${r.date}`,
+                    storeId: "hotel",
+                    name: "호텔 운영",
+                    sales: r.summary?.totalRoomSales || 0,
+                    date: parseISO(r.date),
+                    staff: "PMS",
+                    memo: "PMS 자동 동기화"
+                }));
+                setHotelDaily(daily);
+            })
+            .catch(err => {
+                console.error("[main] PMS daily fetch error:", err);
+                setHotelDaily([]);
+            });
+    }, []);
 
     // pos_bunker_sales 실시간
     useEffect(() => {
@@ -234,25 +283,28 @@ export default function MainDashboard() {
     }, []);
 
     // stores 컬렉션 실시간 (실제 매출 데이터)
+    // 셈플러스는 date를 string으로, 매뉴얼/POS는 Timestamp로 저장하므로 parseStoreDate 사용
     useEffect(() => {
         const STORE_NAME: Record<string, string> = {
             hotel: "호텔 운영", gukbap: "조식당", lounge6: "더 테라스", loungeb1: "벙커 라운지"
         };
-        const q = query(collection(db, "stores"), orderBy("date", "desc"));
+        const q = query(collection(db, "stores"));
         const unsub = onSnapshot(q, (snapshot) => {
             const data = snapshot.docs.map(doc => {
-                const d = doc.data();
+                const d: any = doc.data();
                 return {
                     id: doc.id,
                     storeId: d.storeId,
                     name: STORE_NAME[d.storeId] || d.storeId,
                     sales: d.sales || 0,
-                    date: d.date?.toDate() || new Date(),
+                    date: parseStoreDate(d.date),
                     staff: d.staff || "-",
-                    memo: d.details || "-"
+                    memo: typeof d.details === "string" ? d.details : "-"
                 };
             });
             setStoreData(data);
+        }, (err) => {
+            console.error("[main] stores onSnapshot error:", err);
         });
         return () => unsub();
     }, []);
@@ -277,8 +329,12 @@ export default function MainDashboard() {
 
     useEffect(() => {
         // stores 컬렉션(hotel/gukbap/lounge6) + POS bunker 매출 합산
-        const nonBunker = storeData.filter(d => d.storeId !== "loungeb1");
-        setAllData([...nonBunker, ...posSales]);
+        // allData 합성: stores 전체(셈플러스 마스터) + posSales(stores에 없는 영업일만) + hotelDaily(PMS)
+        const storeLoungeKeys = new Set(
+            storeData.filter(d => d.storeId === "loungeb1").map(d => format(d.date, "yyyy-MM-dd"))
+        );
+        const posExtra = posSales.filter(p => !storeLoungeKeys.has(format(p.date, "yyyy-MM-dd")));
+        setAllData([...storeData, ...posExtra, ...hotelDaily]);
 
         // Real-time Entry Status Check (Today)
         const todayStart = startOfDay(new Date());
@@ -329,7 +385,7 @@ export default function MainDashboard() {
             unsubTasks();
             unsubShifts();
         };
-    }, [storeData, posSales]);
+    }, [storeData, posSales, hotelDaily]);
 
     const handleQuickNoteSave = async () => {
         if (!quickNote.trim()) return;
@@ -374,6 +430,25 @@ export default function MainDashboard() {
     const todayStaff = todayData[0]?.staff || "-";
     const todayMemo = todayData[0]?.memo || "-";
 
+    // Last Month Context (전월)
+    const lastMonthDate = subMonths(todayDate, 1);
+    const lastMonthStart = startOfMonth(lastMonthDate);
+    const lastMonthEnd = endOfMonth(lastMonthDate);
+    const lastMonthByStore: Record<string, number> = STORES.reduce((acc, s) => {
+        const fromStores = storeData
+            .filter(d => d.storeId === s.id && d.date >= lastMonthStart && d.date <= lastMonthEnd)
+            .reduce((sum, d) => sum + (d.sales || 0), 0);
+        acc[s.id] = fromStores;
+        return acc;
+    }, {} as Record<string, number>);
+    if (!lastMonthByStore.loungeb1) {
+        lastMonthByStore.loungeb1 = posSales
+            .filter(d => d.date >= lastMonthStart && d.date <= lastMonthEnd)
+            .reduce((sum, d) => sum + (d.sales || 0), 0);
+    }
+    lastMonthByStore.hotel = hotelLastMonthTotal;
+    const lastMonthTotal = Object.values(lastMonthByStore).reduce((a, b) => a + b, 0);
+
     // Period Context
     const filteredData = allData.filter(d => d.date >= start && d.date <= end);
     const periodTotal = filteredData.reduce((acc, curr) => acc + curr.sales, 0);
@@ -399,85 +474,43 @@ export default function MainDashboard() {
                 <div>
                     <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-3">
                         전주관광호텔
-                        <span className="text-[10px] font-black text-white px-2 py-0.5 bg-indigo-500 rounded-full">V1.14.0</span>
+                        <span className="text-[10px] font-black text-white px-2 py-0.5 bg-indigo-500 rounded-full">V1.18.23</span>
                     </h1>
                     <p className="text-[11px] font-bold text-slate-400 mt-1 uppercase tracking-widest flex items-center gap-2">
                         <CalendarIcon size={12} className="text-indigo-500" /> {format(new Date(), "yyyy년 M월")} 경영 보고서 | <Clock size={12} className="text-indigo-500" /> 데이터 업데이트: 실시간 (시스템)
                     </p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <UploadControl storeId="hotel" variant="minimal" onSuccess={() => { }} />
                     <DateRangePicker date={dateRange} setDate={setDateRange} />
                 </div>
             </div>
-
-            {/* Section: Data Entry Status (Minimized) - NOW AT TOP */}
-            <div className="animate-in fade-in slide-in-from-top-4 duration-700">
-                <div className="flex items-center justify-between px-4 py-2 bg-white/60 backdrop-blur-md rounded-2xl border border-white shadow-sm ring-1 ring-black/5">
-                    <div className="flex items-center gap-3">
-                        <div className="p-1.5 bg-indigo-600 rounded-lg">
-                            <Clock className="w-3.5 h-3.5 text-white" />
-                        </div>
-                        <h2 className="text-[11px] font-black text-slate-900 flex items-center gap-2">
-                            실시간 지점별 업무 입력 현황
-                            <span className="text-[10px] font-bold text-slate-400">
-                                (<span className="text-indigo-600">{Object.values(entryStatus).filter(Boolean).length}</span>/4 완료)
-                            </span>
-                        </h2>
-                    </div>
-
-                    <div className="flex items-center gap-1.5 overflow-hidden">
-                        {STORES.map((store) => {
-                            const isDone = entryStatus[store.id];
-                            return (
-                                <Link
-                                    key={store.id}
-                                    href={`/stores/${store.id}/`}
-                                    className={cn(
-                                        "flex items-center gap-1.5 px-3 py-1 rounded-xl border transition-all text-[9px] font-black",
-                                        isDone
-                                            ? "bg-emerald-50 border-emerald-100 text-emerald-600"
-                                            : "bg-white border-slate-100 text-rose-500 hover:border-rose-200"
-                                    )}
-                                >
-                                    <store.icon size={8} className={!isDone ? "animate-pulse" : ""} />
-                                    {store.name.split(' ').pop()}
-                                    {isDone && <CheckCircle2 size={8} className="text-emerald-500" />}
-                                </Link>
-                            );
-                        })}
-                    </div>
-                </div>
-            </div>
-
-
 
             {/* Key Metrics (StatCards) */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <StatCard
                     title="오늘의 총 매출"
-                    value={`₩${(todayTotal / 10000).toLocaleString()} (만)`}
+                    value={`₩${todayTotal.toLocaleString("ko-KR")}`}
                     subValue={`${format(todayDate, "yyyy년 M월 d일")} 기준`}
-                    icon={DollarSign}
-                    colorClass="bg-indigo-50 text-indigo-600"
+                    icon={BarChart3}
+                    colorClass="bg-emerald-50 text-emerald-800"
                 />
                 <StatCard
                     title={`${format(todayDate, "M월")} 예상 매출`}
-                    value={`₩${(predictedSales / 100000000).toFixed(2)} 억`}
+                    value={`₩${Math.round(predictedSales).toLocaleString("ko-KR")}`}
                     subValue={`목표 대비 예상: ${(predictedAchievementRate).toFixed(1)}%`}
                     icon={TrendingUp}
                     trend={predictedAchievementRate >= 100 ? "up" : "down"}
                     trendValue={`${(predictedAchievementRate - 100).toFixed(1)}%`}
-                    colorClass="bg-slate-900 text-white"
+                    colorClass="bg-stone-900 text-amber-300"
                 />
                 <StatCard
                     title="목표 달성 지수"
                     value={`${achievementRate.toFixed(1)}%`}
-                    subValue={`부족액: ₩${(Math.max(0, GOAL - periodTotal) / 10000).toLocaleString()} (만)`}
+                    subValue={`부족액: ₩${Math.max(0, GOAL - periodTotal).toLocaleString("ko-KR")}`}
                     icon={Target}
                     trend={achievementRate > 80 ? "up" : "down"}
                     trendValue={achievementRate > 100 ? "목표 달성!" : ""}
-                    colorClass="bg-amber-50 text-amber-600"
+                    colorClass="bg-amber-50 text-amber-700"
                 />
                 {/* 오늘 호텔 요금 카드 */}
                 {(() => {
@@ -537,8 +570,8 @@ export default function MainDashboard() {
                                 <AreaChart data={chartData}>
                                     <defs>
                                         <linearGradient id="colorSales" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.1} />
-                                            <stop offset="95%" stopColor="#4f46e5" stopOpacity={0} />
+                                            <stop offset="5%" stopColor="#065f46" stopOpacity={0.1} />
+                                            <stop offset="95%" stopColor="#065f46" stopOpacity={0} />
                                         </linearGradient>
                                     </defs>
                                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
@@ -551,7 +584,7 @@ export default function MainDashboard() {
                                         tickLine={false}
                                     />
                                     <YAxis
-                                        tickFormatter={(val) => `${val / 10000} (만)`}
+                                        tickFormatter={(val) => Number(val).toLocaleString("ko-KR")}
                                         fontSize={10}
                                         tick={{ fill: '#94a3b8', fontWeight: 700 }}
                                         axisLine={false}
@@ -559,13 +592,13 @@ export default function MainDashboard() {
                                     />
                                     <Tooltip
                                         contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-                                        formatter={(val: any) => [`₩${(val / 10000).toLocaleString()} (만)`, "총 매출"]}
+                                        formatter={(val: any) => [`₩${Number(val).toLocaleString("ko-KR")}`, "총 매출"]}
                                         labelFormatter={(val: any) => val instanceof Date ? format(val, "yyyy년 MM월 dd일") : val}
                                     />
                                     <Area
                                         type="monotone"
                                         dataKey="sales"
-                                        stroke="#4f46e5"
+                                        stroke="#065f46"
                                         strokeWidth={4}
                                         fillOpacity={1}
                                         fill="url(#colorSales)"
@@ -577,137 +610,8 @@ export default function MainDashboard() {
                     </CardContent>
                 </Card>
 
-                {/* Sales Share by Store (PieChart) */}
-                <Card className="border-none shadow-sm bg-white overflow-hidden">
-                    <CardHeader>
-                        <CardTitle className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                            <Target size={14} className="text-indigo-600" /> 지점별 매출 결산
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent className="flex flex-col items-center">
-                        <DistributionPieLocal data={filteredData} />
-                    </CardContent>
-                </Card>
-            </div>
-
-            {/* AI Report + Weather Row */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-                <div className="lg:col-span-2 flex flex-col">
-                    <WeeklyAIReport data={allData} />
-                </div>
-                <div className="flex flex-col" style={{ minHeight: "460px" }}>
-                    <WeatherWidget />
-                </div>
-            </div>
-
-            {/* Bottom Detailed Section */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                {/* Daily Store Performance - 6/12 columns */}
-                <Card className="lg:col-span-6 border-none shadow-sm bg-white overflow-hidden">
-                    <CardHeader className="bg-slate-50/50 border-b border-slate-100">
-                        <div className="flex items-center gap-2">
-                            <h3 className="text-sm font-bold text-slate-800">
-                                오늘의 지점별 실적 ({format(todayDate, "d일")})
-                            </h3>
-                            <div className="px-2 py-0.5 bg-slate-100 rounded-full">
-                                <Zap size={10} className="text-indigo-600" />
-                            </div>
-                        </div>
-                    </CardHeader>
-                    <CardContent className="p-0">
-                        <div className="overflow-x-auto">
-                            <table className="w-full text-left text-xs">
-                                <thead className="bg-slate-50 text-slate-500 font-bold uppercase tracking-tighter">
-                                    <tr>
-                                        <th className="px-6 py-4">지점명</th>
-                                        <th className="px-6 py-4">오늘 매출</th>
-                                        <th className="px-6 py-4 text-center">점유율</th>
-                                        <th className="px-6 py-4">상태</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="divide-y divide-slate-100">
-                                    {STORES.map(store => {
-                                        const storeToday = todayData.find(d => d.storeId === store.id);
-                                        const share = todayTotal > 0 ? ((storeToday?.sales || 0) / todayTotal) * 100 : 0;
-                                        return (
-                                            <tr key={store.id} className="hover:bg-slate-50 transition-colors">
-                                                <td className="px-6 py-4 font-black text-slate-900 flex items-center gap-3">
-                                                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: store.color }} />
-                                                    {store.name}
-                                                </td>
-                                                <td className="px-6 py-4 font-black text-indigo-600">₩{(storeToday?.sales || 0).toLocaleString()}</td>
-                                                <td className="px-6 py-4 text-center">
-                                                    <div className="flex items-center gap-2 justify-center">
-                                                        <div className="w-12 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                                                            <div className="h-full bg-slate-900" style={{ width: `${share}%` }} />
-                                                        </div>
-                                                        <span className="text-[10px] font-bold text-slate-400 w-8">{share.toFixed(1)}%</span>
-                                                    </div>
-                                                </td>
-                                                <td className="px-6 py-4">
-                                                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-black uppercase">정상</span>
-                                                </td>
-                                            </tr>
-                                        );
-                                    })}
-                                </tbody>
-                            </table>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                {/* Upcoming Events - 3/12 columns */}
-                {(() => {
-                    const today = new Date();
-                    const upcoming = UPCOMING_EVENTS
-                        .filter(e => isAfter(parseISO(e.date), today) || format(parseISO(e.date), "yyyy-MM-dd") === format(today, "yyyy-MM-dd"))
-                        .slice(0, 4);
-                    return (
-                        <Card className="lg:col-span-3 border-none shadow-sm bg-white overflow-hidden flex flex-col min-h-[400px] lg:h-[500px]">
-                            <div className="h-12 bg-amber-500 flex items-center px-4 shrink-0">
-                                <span className="text-xs font-black uppercase tracking-widest flex items-center gap-2 text-white">
-                                    <CalendarIcon size={14} /> 다가오는 일정
-                                </span>
-                            </div>
-                            <CardContent className="p-4 flex-1 flex flex-col justify-between overflow-hidden">
-                                <div className="space-y-3">
-                                    {upcoming.map((evt, i) => {
-                                        const evtDate = parseISO(evt.date);
-                                        const daysLeft = differenceInDays(evtDate, today);
-                                        const style = EVENT_TYPE_STYLE[evt.type] || EVENT_TYPE_STYLE["기념일"];
-                                        return (
-                                            <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 hover:bg-amber-50/50 transition-colors border border-transparent hover:border-amber-100">
-                                                <div className={`w-10 h-10 rounded-xl flex flex-col items-center justify-center shrink-0 ${style.bg}`}>
-                                                    <span className={`text-[14px] font-black leading-none ${style.text}`}>{format(evtDate, "d")}</span>
-                                                    <span className={`text-[8px] font-bold ${style.text}`}>{format(evtDate, "M월")}</span>
-                                                </div>
-                                                <div className="flex-1 min-w-0">
-                                                    <p className="text-[11px] font-black text-slate-800 leading-tight truncate">{evt.name}</p>
-                                                    <div className="flex items-center gap-1.5 mt-0.5">
-                                                        <span className={`text-[8px] font-black px-1.5 py-0.5 rounded-full ${style.bg} ${style.text}`}>{evt.type}</span>
-                                                    </div>
-                                                </div>
-                                                <div className="text-right shrink-0">
-                                                    {daysLeft === 0 ? (
-                                                        <span className="text-[10px] font-black text-rose-500">D-Day</span>
-                                                    ) : (
-                                                        <span className="text-[10px] font-black text-slate-500">D-{daysLeft}</span>
-                                                    )}
-                                                </div>
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                                <Link href="/event" className="block text-center text-[10px] font-black text-amber-600 hover:underline mt-4">
-                                    이벤트 전체 보기 →
-                                </Link>
-                            </CardContent>
-                        </Card>
-                    );
-                })()}
-
-                {/* Compact Integrated Notepad Desk - 3/12 columns */}
-                <Card className="lg:col-span-3 border-none shadow-sm bg-white overflow-hidden flex flex-col min-h-[400px] lg:h-[500px]">
+                {/* Compact Integrated Notepad Desk (moved from bottom) */}
+                <Card className="border-none shadow-sm bg-white overflow-hidden flex flex-col min-h-[400px]">
                     <CardHeader className="p-0">
                         <div className="flex h-12">
                             <button
@@ -741,7 +645,7 @@ export default function MainDashboard() {
                     </CardHeader>
                     <CardContent className="p-4 flex flex-col gap-4 overflow-hidden flex-1">
                         <div className="relative group/input">
-                            <Textarea 
+                            <Textarea
                                 placeholder={activeNotepadTab === 'work' ? "오늘 수행할 업무 입력 (캘린더 연동)..." : "기억해야 할 내용 기록..."}
                                 className={cn(
                                     "min-h-[100px] pr-10 resize-none border-none text-[11px] font-bold focus:ring-0 rounded-xl p-3 placeholder:text-slate-300 transition-all focus:bg-white text-slate-800",
@@ -750,9 +654,9 @@ export default function MainDashboard() {
                                 value={quickNote}
                                 onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setQuickNote(e.target.value)}
                             />
-                            <Button 
-                                size="icon" 
-                                variant="ghost" 
+                            <Button
+                                size="icon"
+                                variant="ghost"
                                 className={cn(
                                     "absolute bottom-2 right-2 w-8 h-8 rounded-lg transition-all",
                                     activeNotepadTab === 'work' ? "text-rose-500 hover:bg-rose-100" : "text-indigo-600 hover:bg-indigo-100"
@@ -854,8 +758,8 @@ export default function MainDashboard() {
                                             <div className="flex items-center gap-2 mt-2">
                                                 <Clock size={10} className="text-slate-300" />
                                                 <p className="text-[9px] text-slate-400 font-bold">
-                                                    {memo.createdAt instanceof Timestamp 
-                                                        ? format(memo.createdAt.toDate(), "MM.dd HH:mm") 
+                                                    {memo.createdAt instanceof Timestamp
+                                                        ? format(memo.createdAt.toDate(), "MM.dd HH:mm")
                                                         : "Syncing..."}
                                                 </p>
                                             </div>
@@ -871,6 +775,136 @@ export default function MainDashboard() {
                         </div>
                     </CardContent>
                 </Card>
+            </div>
+
+            {/* AI Report Row */}
+            <div className="grid grid-cols-1 gap-6 items-stretch">
+                <div className="flex flex-col">
+                    <WeeklyAIReport data={allData} />
+                </div>
+            </div>
+
+            {/* Bottom Detailed Section */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Last Month Store Performance */}
+                <Card className="border-none shadow-sm bg-white overflow-hidden">
+                    <CardHeader className="bg-slate-50/50 border-b border-slate-100">
+                        <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                                <h3 className="text-sm font-bold text-slate-800">
+                                    전월 지점별 실적 ({format(lastMonthDate, "yyyy년 M월")})
+                                </h3>
+                                <div className="px-2 py-0.5 bg-slate-100 rounded-full">
+                                    <Zap size={10} className="text-indigo-600" />
+                                </div>
+                            </div>
+                            <div className="text-right">
+                                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">전월 총 매출</p>
+                                <p className="text-sm font-black text-indigo-600 tabular-nums">₩{lastMonthTotal.toLocaleString()}</p>
+                            </div>
+                        </div>
+                    </CardHeader>
+                    <CardContent className="p-0">
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-left text-xs">
+                                <thead className="bg-slate-50 text-slate-500 font-bold uppercase tracking-tighter">
+                                    <tr>
+                                        <th className="px-6 py-4">지점명</th>
+                                        <th className="px-6 py-4">전월 매출 합</th>
+                                        <th className="px-6 py-4 text-center">점유율</th>
+                                        <th className="px-6 py-4">상태</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-100">
+                                    {STORES.map(store => {
+                                        const storeSum = lastMonthByStore[store.id] || 0;
+                                        const share = lastMonthTotal > 0 ? (storeSum / lastMonthTotal) * 100 : 0;
+                                        const hasData = storeSum > 0;
+                                        return (
+                                            <tr key={store.id} className="hover:bg-slate-50 transition-colors">
+                                                <td className="px-6 py-4 font-black text-slate-900 flex items-center gap-3">
+                                                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: store.color }} />
+                                                    {store.name}
+                                                </td>
+                                                <td className="px-6 py-4 font-black text-indigo-600 tabular-nums">₩{storeSum.toLocaleString()}</td>
+                                                <td className="px-6 py-4 text-center">
+                                                    <div className="flex items-center gap-2 justify-center">
+                                                        <div className="w-12 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                                            <div className="h-full bg-slate-900" style={{ width: `${share}%` }} />
+                                                        </div>
+                                                        <span className="text-[10px] font-bold text-slate-400 w-10 tabular-nums">{share.toFixed(1)}%</span>
+                                                    </div>
+                                                </td>
+                                                <td className="px-6 py-4">
+                                                    {hasData ? (
+                                                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-black uppercase">집계 완료</span>
+                                                    ) : (
+                                                        <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-400 text-[10px] font-black uppercase">자료 없음</span>
+                                                    )}
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                        </div>
+                    </CardContent>
+                </Card>
+
+                {/* Upcoming Events */}
+                {(() => {
+                    const today = new Date();
+                    const upcoming = UPCOMING_EVENTS
+                        .filter(e => isAfter(parseISO(e.date), today) || format(parseISO(e.date), "yyyy-MM-dd") === format(today, "yyyy-MM-dd"))
+                        .slice(0, 4);
+                    return (
+                        <Card className="border-none shadow-sm bg-white overflow-hidden flex flex-col min-h-[400px] lg:h-[500px]">
+                            <div className="h-12 bg-amber-500 flex items-center px-4 shrink-0">
+                                <span className="text-xs font-black uppercase tracking-widest flex items-center gap-2 text-white">
+                                    <CalendarIcon size={14} /> 다가오는 일정
+                                </span>
+                            </div>
+                            <CardContent className="p-4 flex-1 flex flex-col justify-between overflow-hidden">
+                                <div className="space-y-3">
+                                    {upcoming.map((evt, i) => {
+                                        const evtDate = parseISO(evt.date);
+                                        const daysLeft = differenceInDays(evtDate, today);
+                                        const style = EVENT_TYPE_STYLE[evt.type] || EVENT_TYPE_STYLE["기념일"];
+                                        return (
+                                            <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 hover:bg-amber-50/50 transition-colors border border-transparent hover:border-amber-100">
+                                                <div className={`w-10 h-10 rounded-xl flex flex-col items-center justify-center shrink-0 ${style.bg}`}>
+                                                    <span className={`text-[14px] font-black leading-none ${style.text}`}>{format(evtDate, "d")}</span>
+                                                    <span className={`text-[8px] font-bold ${style.text}`}>{format(evtDate, "M월")}</span>
+                                                </div>
+                                                <div className="flex-1 min-w-0">
+                                                    <p className="text-[11px] font-black text-slate-800 leading-tight truncate">{evt.name}</p>
+                                                    <div className="flex items-center gap-1.5 mt-0.5">
+                                                        <span className={`text-[8px] font-black px-1.5 py-0.5 rounded-full ${style.bg} ${style.text}`}>{evt.type}</span>
+                                                    </div>
+                                                </div>
+                                                <div className="text-right shrink-0">
+                                                    {daysLeft === 0 ? (
+                                                        <span className="text-[10px] font-black text-rose-500">D-Day</span>
+                                                    ) : (
+                                                        <span className="text-[10px] font-black text-slate-500">D-{daysLeft}</span>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                                <Link href="/event" className="block text-center text-[10px] font-black text-amber-600 hover:underline mt-4">
+                                    이벤트 전체 보기 →
+                                </Link>
+                            </CardContent>
+                        </Card>
+                    );
+                })()}
+
+                {/* Weather Widget */}
+                <div className="flex flex-col min-h-[400px] lg:h-[500px]">
+                    <WeatherWidget />
+                </div>
             </div>
         </div>
     );

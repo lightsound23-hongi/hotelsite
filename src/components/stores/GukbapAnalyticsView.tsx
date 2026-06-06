@@ -14,7 +14,7 @@ interface Props { data: StoreData[] }
 
 const W = ["일", "월", "화", "수", "목", "금", "토"];
 const fmt = (n: number) => `₩${n.toLocaleString()}`;
-const fmtShort = (n: number) => n >= 10000000 ? `${(n / 10000000).toFixed(1)}천만` : n >= 10000 ? `${Math.round(n / 10000)}만` : String(n);
+const fmtShort = (n: number) => n.toLocaleString("ko-KR");
 
 function KpiCard({ label, value, sub, accent }: { label: string; value: string; sub?: string; accent: string }) {
     return (
@@ -87,7 +87,8 @@ export default function GukbapAnalyticsView({ data }: Props) {
     if (rows.length === 0) {
         return (
             <div className="flex flex-col items-center justify-center py-20 text-slate-300">
-                <p className="text-sm font-black">엑셀 데이터를 먼저 업로드해주세요</p>
+                <p className="text-sm font-black">동기화된 매출 데이터가 없습니다</p>
+                <p className="text-[10px] font-bold mt-1 text-slate-400">매일 03:00 KST 자동 동기화 후 표시됩니다</p>
             </div>
         );
     }
@@ -96,14 +97,14 @@ export default function GukbapAnalyticsView({ data }: Props) {
         <div className="space-y-6">
             {/* ── KPI 8 cards ── */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                <KpiCard label="기간 실매출 합계" value={fmt(totals.sales)} sub={`${totals.days}일 기준`} accent="#6366f1" />
+                <KpiCard label="기간 실매출 합계" value={fmt(totals.sales)} sub={`${totals.days}일 기준`} accent="#047857" />
                 <KpiCard label="총 주문 건수" value={`${totals.orderCount.toLocaleString()}건`} sub={`일평균 ${Math.round(totals.orderCount / totals.days)}건`} accent="#10b981" />
                 <KpiCard label="건당 평균 단가" value={fmt(avgOrderValue)} sub="실매출 ÷ 주문수" accent="#f59e0b" />
                 <KpiCard label="일 평균 매출" value={fmt(Math.round(totals.sales / totals.days))} sub="전체 기간 평균" accent="#0f172a" />
                 <KpiCard label="총 할인액" value={fmt(totals.discountAmount)} sub={`할인율 ${discountRate}%`} accent="#f97316" />
                 <KpiCard label="총 취소 건수" value={`${totals.cancelCount}건`} sub={`취소율 ${cancelRate}%`} accent="#ef4444" />
                 <KpiCard label="총 취소액" value={fmt(totals.cancelAmount)} sub="취소 누계" accent="#dc2626" />
-                <KpiCard label="채널 수수료" value={fmt(totals.channelFee)} sub="온라인 채널" accent="#8b5cf6" />
+                <KpiCard label="채널 수수료" value={fmt(totals.channelFee)} sub="온라인 채널" accent="#44403c" />
             </div>
 
             {/* ── 매출 + 건수 복합 차트 ── */}
@@ -119,8 +120,8 @@ export default function GukbapAnalyticsView({ data }: Props) {
                     <ComposedChart data={dailyData}>
                         <defs>
                             <linearGradient id="gradSales" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="#6366f1" stopOpacity={0.15} />
-                                <stop offset="95%" stopColor="#6366f1" stopOpacity={0} />
+                                <stop offset="5%" stopColor="#047857" stopOpacity={0.15} />
+                                <stop offset="95%" stopColor="#047857" stopOpacity={0} />
                             </linearGradient>
                         </defs>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
@@ -131,7 +132,7 @@ export default function GukbapAnalyticsView({ data }: Props) {
                             contentStyle={{ borderRadius: 12, border: "none", boxShadow: "0 10px 40px rgba(0,0,0,0.12)", fontSize: 11 }}
                             formatter={(v: any, name: any) => [name === "건수" ? `${v}건` : fmt(Number(v)), name]}
                         />
-                        <Area yAxisId="sales" type="monotone" dataKey="실매출" stroke="#6366f1" strokeWidth={2} fill="url(#gradSales)" />
+                        <Area yAxisId="sales" type="monotone" dataKey="실매출" stroke="#047857" strokeWidth={2} fill="url(#gradSales)" />
                         <Bar yAxisId="orders" dataKey="건수" fill="#10b981" opacity={0.7} radius={[3, 3, 0, 0]} maxBarSize={14} />
                     </ComposedChart>
                 </ResponsiveContainer>
@@ -150,7 +151,7 @@ export default function GukbapAnalyticsView({ data }: Props) {
                                 contentStyle={{ borderRadius: 12, border: "none", boxShadow: "0 10px 40px rgba(0,0,0,0.12)", fontSize: 11 }}
                                 formatter={(v: any, name: any) => [name === "평균건수" ? `${v}건` : fmt(Number(v)), name]}
                             />
-                            <Bar dataKey="평균매출" fill="#6366f1" radius={[4, 4, 0, 0]} maxBarSize={32} />
+                            <Bar dataKey="평균매출" fill="#047857" radius={[4, 4, 0, 0]} maxBarSize={32} />
                         </BarChart>
                     </ResponsiveContainer>
                     <div className="mt-3 flex flex-wrap gap-2">
@@ -224,10 +225,10 @@ export default function GukbapAnalyticsView({ data }: Props) {
                 <h3 className="text-sm font-black text-slate-800 mb-4">매출 구조 분석</h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {[
-                        { label: "총 판매금액 (할인 전)", value: fmt(totals.grossSales), bar: 100, color: "#6366f1" },
+                        { label: "총 판매금액 (할인 전)", value: fmt(totals.grossSales), bar: 100, color: "#047857" },
                         { label: "실매출액 (할인 후)", value: fmt(totals.sales), bar: Math.round((totals.sales / (totals.grossSales || 1)) * 100), color: "#10b981" },
                         { label: "순매출액 (부가세 제외)", value: fmt(totals.netSales), bar: Math.round((totals.netSales / (totals.grossSales || 1)) * 100), color: "#f59e0b" },
-                        { label: "부가세 합계", value: fmt(totals.vat), bar: Math.round((totals.vat / (totals.grossSales || 1)) * 100), color: "#8b5cf6" },
+                        { label: "부가세 합계", value: fmt(totals.vat), bar: Math.round((totals.vat / (totals.grossSales || 1)) * 100), color: "#44403c" },
                     ].map(c => (
                         <div key={c.label}>
                             <p className="text-[9px] font-black text-slate-400 uppercase tracking-wider mb-1">{c.label}</p>

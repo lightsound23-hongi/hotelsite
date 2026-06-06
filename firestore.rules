@@ -1,17 +1,25 @@
-rules_version='2'
+rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // Chrome 확장프로그램 전용 컬렉션 — 인증 없이 쓰기 허용 (내부 전용)
+    match /pms_room_daily_sales/{document} {
+      allow read, write: if true;
+    }
+
+    match /sync_status/{document} {
+      allow read, write: if true;
+    }
+
+    // stores: 읽기는 인증 필요(기존 유지), 쓰기는 SemPlus 동기화 위해 공개
+    match /stores/{document} {
+      allow read: if request.auth != null;
+      allow write: if true;
+    }
+
+    // 나머지 컬렉션은 인증 필요
     match /{document=**} {
-      // This rule allows anyone with your database reference to view, edit,
-      // and delete all data in your database. It is useful for getting
-      // started, but it is configured to expire after 30 days because it
-      // leaves your app open to attackers. At that time, all client
-      // requests to your database will be denied.
-      //
-      // Make sure to write security rules for your app before that time, or
-      // else all client requests to your database will be denied until you
-      // update your rules.
       allow read, write: if request.auth != null;
     }
   }

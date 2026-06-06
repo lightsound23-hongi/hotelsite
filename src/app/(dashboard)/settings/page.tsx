@@ -13,7 +13,7 @@ import { useAlert } from "@/lib/contexts/AlertContext";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend } from "recharts";
 
 const STORE_CONFIGS = [
-    { id: 'hotel', name: 'Hotel Rooms (HOTEL ROOM)', color: '#6366f1' },
+    { id: 'hotel', name: 'Hotel Rooms (HOTEL ROOM)', color: '#047857' },
     { id: 'gukbap', name: 'Gukbap Restaurant (GUKBAP)', color: '#10b981' },
     { id: 'lounge6', name: '6F Lounge (6F)', color: '#f59e0b' },
     { id: 'loungeb1', name: 'B1 Lounge (LOUNGE B1)', color: '#ec4899' },

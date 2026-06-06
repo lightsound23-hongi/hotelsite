@@ -6,25 +6,13 @@ import { getStoreData } from "@/lib/firebase/storeService";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import {
-    TrendingUp,
-    Download,
-    ArrowRight,
-    Upload,
     AlertTriangle,
-    Monitor,
-    RefreshCw,
-    CheckCircle2,
-    AlertCircle
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import UploadControl from "@/components/excel/UploadControl";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import BulkUploadModal from "@/components/stores/BulkUploadModal";
-import GukbapUpload from "@/components/stores/GukbapUpload";
 import GukbapAnalyticsView from "@/components/stores/GukbapAnalyticsView";
 import { cn } from "@/lib/utils";
-import { useAlert } from "@/lib/contexts/AlertContext";
 import {
     AreaChart,
     Area,
@@ -55,10 +43,18 @@ interface StoreDetailViewProps {
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import StoreCalendarView from "./StoreCalendarView";
+import HotelCalendarView from "./HotelCalendarView";
+import HotelDashboard from "./HotelDashboard";
+import StoreDashboardView from "./StoreDashboardView";
+import HotelAnalyticsView from "./HotelAnalyticsView";
+import HotelHistoryView from "./HotelHistoryView";
+import PmsSyncButton from "./PmsSyncButton";
+import SemPlusSyncButton from "./SemPlusSyncButton";
 import { format } from "date-fns";
 import { ko } from "date-fns/locale";
-import { Calendar as CalendarIcon, BarChart3, History as HistoryIcon, Clock } from "lucide-react";
+import { Calendar as CalendarIcon, BarChart3, History as HistoryIcon, Clock, BedDouble, LayoutDashboard } from "lucide-react";
 import ScheduleTable from "@/components/stores/ScheduleTable";
+import RoomDailySalesView from "./RoomDailySalesView";
 
 function DataMissingAlert({ data }: { data: StoreData[] }) {
     const today = new Date();
@@ -123,11 +119,8 @@ export default function StoreDetailView({ id }: StoreDetailViewProps) {
     const router = useRouter();
     const [data, setData] = useState<StoreData[]>([]);
     const [loading, setLoading] = useState(true);
-    const [isBulkUploadOpen, setIsBulkUploadOpen] = useState(false);
-    const [isSyncing, setIsSyncing] = useState(false);
     const [isClient, setIsClient] = useState(false);
     const [trendDays, setTrendDays] = useState<number | null>(30);
-    const { showAlert } = useAlert();
 
     useEffect(() => {
         setIsClient(true);
@@ -138,29 +131,6 @@ export default function StoreDetailView({ id }: StoreDetailViewProps) {
         const result = await getStoreData(id);
         setData(result);
         setLoading(false);
-    };
-
-    const handleSync = async () => {
-        setIsSyncing(true);
-        try {
-            const { syncBunkerPosData } = await import("@/lib/firebase/storeService");
-            await syncBunkerPosData();
-            await fetchData();
-            showAlert({
-                title: "동기화 완료",
-                message: "POS 데이터 동기화가 성공적으로 완료되었습니다.",
-                type: "success"
-            });
-        } catch (error) {
-            console.error("Sync error:", error);
-            showAlert({
-                title: "동기화 실패",
-                message: "동기화 중 오류가 발생했습니다. 네트워크 상태를 확인해주세요.",
-                type: "error"
-            });
-        } finally {
-            setIsSyncing(false);
-        }
     };
 
     useEffect(() => {
@@ -175,56 +145,29 @@ export default function StoreDetailView({ id }: StoreDetailViewProps) {
                     <p className="text-slate-500 font-bold tracking-tight">경영 지표 및 실시간 데이터 통합 관리 시스템</p>
                 </div>
                 <div className="flex items-center gap-2">
-                    {id === "gukbap" ? (
-                        <GukbapUpload onSuccess={fetchData} />
+                    {id === "hotel" ? (
+                        <PmsSyncButton />
                     ) : (
-                        <>
-                            <UploadControl storeId={id} onSuccess={fetchData} variant="minimal" />
-                            <Button
-                                onClick={() => setIsBulkUploadOpen(true)}
-                                variant="default"
-                                className="text-xs h-9 font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm rounded-lg"
-                            >
-                                <Upload className="w-3.5 h-3.5 mr-2" /> 일괄 업로드
-                            </Button>
-                            <Button variant="outline" className="text-xs h-9 font-bold text-slate-600 border-slate-200 bg-white shadow-sm rounded-lg">
-                                <Download className="w-3.5 h-3.5 mr-2" /> 엑셀 템플릿
-                            </Button>
-                        </>
-                    )}
-                    {id === "loungeb1" && (
-                        <>
-                            <Button
-                                onClick={handleSync}
-                                disabled={isSyncing}
-                                variant="outline"
-                                className="text-xs h-9 font-bold text-indigo-600 border-indigo-200 bg-indigo-50 hover:bg-indigo-100 shadow-sm rounded-lg"
-                            >
-                                <RefreshCw className={cn("w-3.5 h-3.5 mr-2", isSyncing && "animate-spin")} />
-                                {isSyncing ? "동기화 중..." : "POS 데이터 동기화"}
-                            </Button>
-                            <Button
-                                onClick={() => window.open("/pos/bunker", "_blank")}
-                                variant="default"
-                                className="text-xs h-9 font-black bg-rose-600 hover:bg-rose-700 text-white shadow-lg shadow-rose-200 rounded-lg animate-pulse"
-                            >
-                                <Monitor className="w-3.5 h-3.5 mr-2" /> POS 시스템 열기
-                            </Button>
-                        </>
+                        // v1.18.13: 벙커일 때는 SemPlus 동기화 후 자체 POS(syncBunkerPosData)도 함께 실행
+                        // — 단일 "POS 수동 동기화" 버튼으로 통합 (보스 분부)
+                        <SemPlusSyncButton storeId={id} />
                     )}
                 </div>
             </div>
 
-            {/* Data Missing Alert Section */}
-            {isClient && !loading && (
-                <DataMissingAlert data={data} />
-            )}
-
-            <Tabs defaultValue="calendar" className="w-full">
+            <Tabs defaultValue="dashboard" className="w-full">
                 <TabsList className="bg-slate-100 p-1 rounded-xl mb-6">
+                    <TabsTrigger value="dashboard" className="rounded-lg data-[state=active]:bg-white data-[state=active]:shadow-sm px-6 py-2 text-xs font-bold">
+                        <LayoutDashboard className="w-4 h-4 mr-2" /> 대시보드
+                    </TabsTrigger>
                     <TabsTrigger value="calendar" className="rounded-lg data-[state=active]:bg-white data-[state=active]:shadow-sm px-6 py-2 text-xs font-bold">
                         <CalendarIcon className="w-4 h-4 mr-2" /> 캘린더
                     </TabsTrigger>
+                    {id === "hotel" && (
+                        <TabsTrigger value="pms" className="rounded-lg data-[state=active]:bg-white data-[state=active]:shadow-sm px-6 py-2 text-xs font-bold">
+                            <BedDouble className="w-4 h-4 mr-2" /> 객실판매
+                        </TabsTrigger>
+                    )}
                     <TabsTrigger value="schedule" className="rounded-lg data-[state=active]:bg-white data-[state=active]:shadow-sm px-6 py-2 text-xs font-bold">
                         <Clock className="w-4 h-4 mr-2" /> 근무표
                     </TabsTrigger>
@@ -236,21 +179,42 @@ export default function StoreDetailView({ id }: StoreDetailViewProps) {
                     </TabsTrigger>
                 </TabsList>
 
+                <TabsContent value="dashboard" className="mt-0 focus-visible:ring-0">
+                    {!isClient ? (
+                        <Skeleton className="h-[600px] w-full rounded-2xl" />
+                    ) : id === "hotel" ? (
+                        <HotelDashboard />
+                    ) : (
+                        <StoreDashboardView storeId={id} data={data} />
+                    )}
+                </TabsContent>
+
                 <TabsContent value="calendar" className="mt-0 focus-visible:ring-0">
                     {!isClient ? (
                         <Skeleton className="h-[500px] w-full rounded-2xl" />
+                    ) : id === "hotel" ? (
+                        <HotelCalendarView />
                     ) : (
                         <StoreCalendarView storeId={id} data={data} onDataUpdate={fetchData} />
                     )}
                 </TabsContent>
+
+                {id === "hotel" && (
+                    <TabsContent value="pms" className="mt-0 focus-visible:ring-0">
+                        <RoomDailySalesView />
+                    </TabsContent>
+                )}
 
                 <TabsContent value="schedule" className="mt-0 focus-visible:ring-0">
                     <ScheduleTable storeId={id} />
                 </TabsContent>
 
                 <TabsContent value="analytics" className="mt-0 focus-visible:ring-0">
-                    {id === "gukbap" && <div className="mb-6"><GukbapAnalyticsView data={data} /></div>}
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {id === "hotel" && (
+                        !isClient ? <Skeleton className="h-[600px] w-full rounded-2xl" /> : <HotelAnalyticsView />
+                    )}
+                    {id !== "hotel" && id === "gukbap" && <div className="mb-6"><GukbapAnalyticsView data={data} /></div>}
+                    {id !== "hotel" && <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         <Card className="lg:col-span-2 border-none shadow-premium bg-white overflow-hidden">
                             <CardHeader className="flex flex-row items-center justify-between pb-2 border-b border-slate-50">
                                 <CardTitle className="text-sm font-bold text-slate-800 flex items-center gap-2">
@@ -291,8 +255,8 @@ export default function StoreDetailView({ id }: StoreDetailViewProps) {
                                         })()}>
                                             <defs>
                                                 <linearGradient id="colorSales" x1="0" y1="0" x2="0" y2="1">
-                                                    <stop offset="5%" stopColor="#6366f1" stopOpacity={0.2} />
-                                                    <stop offset="95%" stopColor="#6366f1" stopOpacity={0} />
+                                                    <stop offset="5%" stopColor="#047857" stopOpacity={0.2} />
+                                                    <stop offset="95%" stopColor="#047857" stopOpacity={0} />
                                                 </linearGradient>
                                             </defs>
                                             <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="#f1f5f9" />
@@ -311,7 +275,7 @@ export default function StoreDetailView({ id }: StoreDetailViewProps) {
                                                 axisLine={false}
                                                 tickLine={false}
                                                 tick={{ fill: '#94a3b8', fontSize: 10, fontWeight: 500 }}
-                                                tickFormatter={(val) => `₩${(val / 10000).toLocaleString()}만`}
+                                                tickFormatter={(val) => `₩${Number(val).toLocaleString("ko-KR")}`}
                                             />
                                             <Tooltip
                                                 contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1)' }}
@@ -322,7 +286,7 @@ export default function StoreDetailView({ id }: StoreDetailViewProps) {
                                                 }}
                                                 formatter={(val: any) => [`₩${Number(val).toLocaleString()}`, '매출']}
                                             />
-                                            <Area type="monotone" dataKey="sales" stroke="#6366f1" strokeWidth={3} fillOpacity={1} fill="url(#colorSales)" />
+                                            <Area type="monotone" dataKey="sales" stroke="#047857" strokeWidth={3} fillOpacity={1} fill="url(#colorSales)" />
                                         </AreaChart>
                                     </ResponsiveContainer>
                                 )}
@@ -350,10 +314,13 @@ export default function StoreDetailView({ id }: StoreDetailViewProps) {
                                 </CardContent>
                             </Card>
                         </div>
-                    </div>
+                    </div>}
                 </TabsContent>
 
                 <TabsContent value="history" className="mt-0 focus-visible:ring-0">
+                    {id === "hotel" ? (
+                        <HotelHistoryView />
+                    ) : (
                     <Card className="border-none shadow-premium bg-white overflow-hidden">
                         <CardContent className="p-0">
                             {id === "gukbap" ? (
@@ -429,14 +396,9 @@ export default function StoreDetailView({ id }: StoreDetailViewProps) {
                             )}
                         </CardContent>
                     </Card>
+                    )}
                 </TabsContent>
             </Tabs>
-            <BulkUploadModal
-                isOpen={isBulkUploadOpen}
-                onClose={() => setIsBulkUploadOpen(false)}
-                storeId={id}
-                onSuccess={fetchData}
-            />
         </div>
     );
 }
