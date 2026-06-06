@@ -17,7 +17,7 @@ GitHub에서 `extension` 폴더만 다운로드:
 
 ```bash
 # 전체 리포지토리 클론
-git clone https://github.com/one2step/hotelsite.git
+git clone https://github.com/lightsound23-hongi/hotelsite.git
 cd hotelsite/extension
 
 # 또는 GitHub 웹 → Code → Download ZIP → 압축 풀고 extension 폴더 사용
